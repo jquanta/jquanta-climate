@@ -218,7 +218,7 @@ So one time out of three, the center goes *outside* the circle. And a hurricane 
 
 ## What it means for people
 
-On Friday evening, the forecast for New Orleans was nearly right. The sea came on Monday morning. The water broke through the walls around the city, and 1,392 people died in the whole area. Most people had left in time. Many who stayed had no car, no money, or nowhere to go.
+On Friday evening, the forecast for New Orleans was nearly right. The sea came on Monday morning. The water broke through the walls around the city, and 1,392 people died in the whole area. About 80% of the people of New Orleans had left in time. But 100,000 people in the city had no car, and there was no good plan to get them out.
 
 So a good forecast is only the first step. The people who hear it must believe it, and they must be able to leave. Since 2005, the mistake of the forecasts has become about half as large. That's two things at once: people can leave earlier, and fewer people have to leave for nothing.
 
@@ -253,6 +253,7 @@ Finished, or really stuck? There is a solution as well. Ask your parent or teach
 - **The roads of the storms:** HURDAT2, by the National Hurricane Center of the United States. See [the source](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/atlantic/hurdat2/SOURCE.md).
 - **The pressure:** ERA5, by the Copernicus Climate Change Service of the European Union. See [the source](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/atlantic/era5/SOURCE.md).
 - **Katrina on Friday:** [how the forecast moved west](https://weather.com/storms/hurricane/news/hurricane-katrina-forecast-shift-aug26-2005), by The Weather Channel, and the [report of the National Hurricane Center](https://biotech.law.lsu.edu/katrina/govdocs/TCR-AL122005_Katrina.pdf). The number of deaths is from its [later version](https://www.foxweather.com/extreme-weather/hurricane-katrina-maria-death-toll-adjustment).
+- **Who could leave:** [the preparations for Katrina](https://en.wikipedia.org/wiki/Preparations_for_Hurricane_Katrina), on Wikipedia. The 80% is an estimate by the local media of that time.
 - **How good the forecasts are:** the National Hurricane Center, about [the cone](https://www.nhc.noaa.gov/aboutcone.shtml) and [its mistakes in 2025](https://www.nhc.noaa.gov/verification/pdfs/Verification_2025.pdf). Between 1995 and 2004, it was 139 km after one day.
 - **Buys Ballot:** the [KNMI](https://www.knmi.nl/kennis-en-datacentrum/uitleg/buys-ballot), in Dutch.
 

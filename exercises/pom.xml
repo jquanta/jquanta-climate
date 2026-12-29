@@ -11,7 +11,7 @@
 
     <artifactId>jquanta-climate-exercises</artifactId>
     <name>JQuanta Climate - exercises</name>
-    <description>Exercises to discover weather, climate and Java, with real data.</description>
+    <description>Exercises to discover weather, climate and programming, with real data.</description>
 
     <dependencies>
         <dependency>
