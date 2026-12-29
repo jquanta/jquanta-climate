@@ -104,6 +104,7 @@ converted to Temperature</code></pre>
   <p class="text"><strong>Level 2.</strong> You combine what you know, and you get fewer hints. Guess before you calculate: many answers are a surprise.</p>
   <ol class="cards">
     <li><a href="exercises/docs/level-2/1_where_is_the_hurricane_headed/where_is_the_hurricane_headed.html"><img src="exercises/docs/level-2/1_where_is_the_hurricane_headed/which_way.svg" alt=""><h3>1. Where is the hurricane headed next?</h3></a><p>Three ideas for a forecast, and 542 moments to test them. Which one is the best?</p><p class="about">About pressure, wind, and a fair test</p></li>
+    <li><a href="exercises/docs/level-2/2_below_the_storm/below_the_storm.html"><img src="exercises/docs/level-2/2_below_the_storm/beach_to_hills.svg" alt=""><h3>2. Which part of the Netherlands is below the storm?</h3></a><p>Take away all dikes. How far does the sea come?</p><p class="about">About low land, and water that finds its way</p></li>
   </ol>
   </section>
 
@@ -111,6 +112,9 @@ converted to Temperature</code></pre>
   <p class="text"><strong>Level 3.</strong> You build the heart of the program yourself, and you check it against the real world. Then you decide how far you can trust it.</p>
   <ol class="cards">
     <li><a href="exercises/docs/level-3/1_why_does_the_earth_get_warmer/why_does_the_earth_get_warmer.html"><img src="exercises/docs/level-3/1_why_does_the_earth_get_warmer/energy_balance.svg" alt=""><h3>1. Why does the Earth get warmer?</h3></a><p>The Sun, volcanoes, smoke or people? Let the suspects go one by one, and see who did it.</p><p class="about">About energy that comes in and goes out, and a slow sea</p></li>
+    <li><a href="exercises/docs/level-3/2_an_earth_without_air/an_earth_without_air.html"><img src="exercises/docs/level-3/2_an_earth_without_air/earth.svg" alt=""><h3>2. An Earth without air</h3></a><p>How cold would it be? And can the whole Earth freeze, while the Sun shines as always?</p><p class="about">About heat that is radiated, a blanket of air, and tipping points</p></li>
+    <li><a href="exercises/docs/level-3/3_the_year_without_a_summer/the_year_without_a_summer.html"><img src="exercises/docs/level-3/3_the_year_without_a_summer/tambora.svg" alt=""><h3>3. The year without a summer</h3></a><p>A volcano erupts in 1815, and in June 1816 it snows. Why so late?</p><p class="about">About a haze that fades, and a sea that makes everything slow</p></li>
+    <li><a href="exercises/docs/level-3/4_rain_to_maastricht/rain_to_maastricht.html"><img src="exercises/docs/level-3/4_rain_to_maastricht/buckets.svg" alt=""><h3>4. When does the rain from the Ardennes reach Maastricht?</h3></a><p>It pours in the hills of Belgium. How many hours do people have?</p><p class="about">About rivers, and a flood made of buckets</p></li>
   </ol>
   </section>
 
@@ -141,7 +145,7 @@ chart.show();</code></pre>
   <h2 id="start">Getting started</h2>
   <div class="text">
     <p>All you need is a computer, and everything is free. <a href="https://jquanta.dev/docs/getting_started.html">Getting started</a> shows you step by step how to install Java and run your first program.</p>
-    <p>Do you have Java 25 already? <a href="https://github.com/jquanta/jquanta-climate/archive/refs/heads/master.zip">Download everything</a> and begin with <a href="exercises/docs/level-1/1_will_this_dike_hold/will_this_dike_hold.html">Will this dike hold?</a>. The storms and the climate are in the download, so after your first run, you can work without internet.</p>
+    <p>Do you have Java 25 already? <a href="https://github.com/jquanta/jquanta-climate/archive/refs/heads/master.zip">Download everything</a> and begin with <a href="exercises/docs/level-1/1_will_this_dike_hold/will_this_dike_hold.html">Will this dike hold?</a>. The storms and the climate are in the download, so after your first run, you can work without internet. Only the two floods need it, for the map behind the water.</p>
     <p>This project has just started. Did you try an exercise? <a href="https://github.com/jquanta/jquanta-climate/issues">Tell us</a> what you liked, and where you got stuck.</p>
   </div>
 
@@ -158,12 +162,13 @@ Force push = dike.pushOnOneMeter(sea);</code></pre>
     <dl>
       <dt>Storms</dt><dd><code>HurricaneTrack</code>, <code>PressureField</code>, <code>Coriolis</code>: the roads of 946 storms, the pressure of the air, and what the turning Earth does</dd>
       <dt>The coast</dt><dd><code>StormSurge</code>, <code>Dike</code>: how high the sea comes, and what stops it</dd>
+      <dt>Water on land</dt><dd><code>ElevationGrid</code>, <code>Watershed</code>: how high the land is, and all the land around a river</dd>
       <dt>Climate</dt><dd><code>ClimateYear</code>, <code>ClimateBox</code>: what warmed or cooled the Earth in every year, and a small Earth that follows it</dd>
     </dl>
   </div>
 
   <h2 id="architecture">The architecture</h2>
-  <p class="text">There are layers. Your program asks a question, and the library reads the data and knows the storms, the sea and the climate. JQuanta Common knows the round Earth, and draws the maps and the charts. A layer never uses the ones above it.</p>
+  <p class="text">There are layers. Your program asks a question, and the library reads the data and knows the storms, the sea and the climate. JQuanta Common knows the round Earth, and draws the maps and the charts. Two exercises also use the formulas for heat of <a href="https://jquanta.dev/physics/">JQuanta Physics</a>. A layer never uses the ones above it.</p>
   <p class="text">Weather and climate use ideas from physics, chemistry, geography and maths, and put them to work on one planet. <a href="https://jquanta.dev/docs/architecture.html">Read more about the architecture</a>: the layers, what all subjects share, and how to add your own formula.</p>
 
   <h2 id="buysballot">What did Christophorus Buys Ballot do for the weather?</h2>
@@ -177,6 +182,6 @@ Force push = dike.pushOnOneMeter(sea);</code></pre>
     <p>He also did one of the strangest experiments of his time. In 1845, he put musicians on a train and let them play one note, while others listened next to the track. As the train passed, the note became lower. So sound works as Christian Doppler had said.</p>
   </div>
 </main>
-<footer>Part of <a href="https://jquanta.dev/">Learn and play with science, in Java</a>, together with <a href="https://jquanta.dev/physics/">JQuanta Physics</a>, <a href="https://jquanta.dev/chemistry/">JQuanta Chemistry</a>, <a href="https://jquanta.dev/biology/">JQuanta Biology</a>, <a href="https://jquanta.dev/geography/">JQuanta Geography</a>, <a href="https://jquanta.dev/maths/">JQuanta Maths</a>, <a href="https://jquanta.dev/music/">JQuanta Music</a> and <a href="https://jquanta.dev/energy/">JQuanta Energy</a>.<br> Made by <a href="https://x.com/markhm">Mark Hissink Muller</a> and <a href="https://claude.com/claude-code">Claude Code</a>, with <a href="https://www.jfree.org/jfreechart/">JFreeChart</a> by David Gilbert and contributors, <a href="https://djunits.org/manual/">DJUnits</a> by Alexander Verbraeck and colleagues, hurricanes from the <a href="https://www.nhc.noaa.gov/data/">National Hurricane Center</a>, pressure from the <a href="https://cds.climate.copernicus.eu">Copernicus Climate Change Service</a>, and climate data from <a href="https://essd.copernicus.org/articles/18/3889/2026/">Indicators of Global Climate Change</a>. <a href="https://github.com/jquanta/jquanta-climate#real-data">All data and their licenses</a>.<br> Free to use, change and share under the <a href="https://github.com/jquanta/jquanta-climate/blob/master/LICENSE">BSD 3-Clause license</a>.</footer>
+<footer>Part of <a href="https://jquanta.dev/">Learn and play with science, in Java</a>, together with <a href="https://jquanta.dev/physics/">JQuanta Physics</a>, <a href="https://jquanta.dev/chemistry/">JQuanta Chemistry</a>, <a href="https://jquanta.dev/biology/">JQuanta Biology</a>, <a href="https://jquanta.dev/geography/">JQuanta Geography</a>, <a href="https://jquanta.dev/maths/">JQuanta Maths</a>, <a href="https://jquanta.dev/music/">JQuanta Music</a> and <a href="https://jquanta.dev/energy/">JQuanta Energy</a>.<br> Made by <a href="https://x.com/markhm">Mark Hissink Muller</a> and <a href="https://claude.com/claude-code">Claude Code</a>, with <a href="https://www.jfree.org/jfreechart/">JFreeChart</a> by David Gilbert and contributors, <a href="https://djunits.org/manual/">DJUnits</a> by Alexander Verbraeck and colleagues, hurricanes from the <a href="https://www.nhc.noaa.gov/data/">National Hurricane Center</a>, pressure from the <a href="https://cds.climate.copernicus.eu">Copernicus Climate Change Service</a>, climate data from <a href="https://essd.copernicus.org/articles/18/3889/2026/">Indicators of Global Climate Change</a>, heights from <a href="https://www.ahn.nl">AHN</a>, and the rain of 2021 from <a href="https://zenodo.org/records/7739983">Journée, Goudenhoofdt and Delobbe</a>. <a href="https://github.com/jquanta/jquanta-climate#real-data">All data and their licenses</a>.<br> Free to use, change and share under the <a href="https://github.com/jquanta/jquanta-climate/blob/master/LICENSE">BSD 3-Clause license</a>.</footer>
 </body>
 </html>

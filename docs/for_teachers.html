@@ -96,7 +96,7 @@ code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
 <nav><a class="home" href="../index.html">← JQuanta Climate</a></nav>
 <h1 id="for-teachers-choose-a-climate-exercise">For teachers: choose a
 climate exercise</h1>
-<p><strong>Three exercises in which students answer a question about
+<p><strong>Seven exercises in which students answer a question about
 storms and the climate, with real data and a program of their own. This
 page helps you choose one, prepare it and discuss it.</strong></p>
 <p><strong>Read first:</strong> <a href="https://jquanta.dev/docs/for_teachers.html">For teachers and
@@ -114,24 +114,27 @@ that, do Will this dike hold?: most methods are one line each.</li>
 Level 2 and 3 don&#39;t need level 1.</li>
 </ul>
 <p><strong>The maths:</strong> level 1 needs a slope, chance, and
-counting zeros: 10, 100, 1,000. Level 2 needs averages, angles and a
-slope. Level 3 needs a fourth power, a logarithm, and a model that goes
-on in small steps. Java does the hard parts.</p>
+counting zeros: 10, 100, 1,000. Level 2 needs averages, percentages,
+angles and a slope. Level 3 needs a fourth power, a logarithm, and a
+model that goes on in small steps. Java does the hard parts.</p>
 <h2 id="what-is-different-here">What is different here</h2>
 <p><strong>You can&#39;t do the experiment.</strong> Nobody can stop a
 hurricane, or make a second Earth without people. So climate scientists
 build a model, and compare it with what happened. In every exercise,
 students do the same, and they see where their model is wrong.</p>
 <p><strong>The data are real.</strong> Students work with 946 storms,
-the highest seas of the Netherlands, and the temperature of the Earth
-since 1850. The data are in the download, and they don&#39;t change:
-everybody gets the same answers, also next year. <a href="https://github.com/jquanta/jquanta-climate#real-data">The table on
+the highest seas of the Netherlands, the rain of July 2021, and the
+temperature of the Earth since 1850. The data are in the download, and
+they don&#39;t change: everybody gets the same answers, also next year. <a href="https://github.com/jquanta/jquanta-climate#real-data">The table on
 GitHub</a> shows who made them, and what you may do with them. After the
-first run, everything works offline.</p>
+first run, everything works offline, except the map behind the storm and
+the rain: that is OpenStreetMap. Without internet, it is missing, but
+the water and the answers are still right.</p>
 <p><strong>Some of it is about disasters.</strong> 1,836 people died in
-the Netherlands in 1953, and 1,392 in hurricane Katrina. If somebody in
-your class has lived through a flood or a storm, tell them before you
-start what it is about.</p>
+the Netherlands in 1953, 1,392 in hurricane Katrina, and more than 200
+in Belgium and Germany in the floods of 2021. If somebody in your class
+has lived through a flood or a storm, tell them before you start what it
+is about.</p>
 <p><strong>The climate is not a matter of opinion, but what to do about
 it is.</strong> Why does the Earth get warmer? lets the numbers speak
 about who did it, and says how sure we are. What a country should do now
@@ -154,13 +157,18 @@ practice it.</p>
 <tbody>
 <tr>
 <td><a href="https://jquanta.dev/physics/">Physics</a></td>
-<td>Speed, pressure, force, heat that is radiated</td>
-<td>All three exercises</td>
+<td>Speed, pressure, force, heat that is radiated. <a href="https://jquanta.dev/physics/exercises/docs/level-1/17_how_warm_should_the_earth_be/how_warm_should_the_earth_be.html">How
+warm should the Earth be?</a> is a short start</td>
+<td>All exercises, except the two about water on land</td>
 </tr>
 <tr>
 <td><a href="https://jquanta.dev/geography/">Geography</a></td>
-<td>Latitude and longitude, distances on a round Earth, the coast</td>
-<td>Will this dike hold?, Where is the hurricane headed next?</td>
+<td>Latitude and longitude, distances on a round Earth, the coast,
+rivers. <a href="https://jquanta.dev/geography/exercises/docs/level-1/4_how_much_water_is_a_shower/how_much_water_is_a_shower.html">How
+much water is a shower?</a> is a short start</td>
+<td>Will this dike hold?, Where is the hurricane headed next?, Which
+part of the Netherlands is below the storm?, When does the rain from the
+Ardennes reach Maastricht?</td>
 </tr>
 <tr>
 <td><a href="https://jquanta.dev/maths/">Maths</a></td>
@@ -213,14 +221,36 @@ is the hurricane headed next?</a></td>
 <tr>
 <td>Greenhouse gases and the energy of the Earth</td>
 <td><a href="../exercises/docs/level-3/1_why_does_the_earth_get_warmer/why_does_the_earth_get_warmer.html">Why
+does the Earth get warmer?</a>, <a href="../exercises/docs/level-3/2_an_earth_without_air/an_earth_without_air.html">An
+Earth without air</a></td>
+<td><code>ClimateBox</code>, <code>ClimateYear</code>. <code>Heat</code>
+is in JQuanta Physics</td>
+</tr>
+<tr>
+<td>Volcanoes and the climate</td>
+<td><a href="../exercises/docs/level-3/3_the_year_without_a_summer/the_year_without_a_summer.html">The
+year without a summer</a>, <a href="../exercises/docs/level-3/1_why_does_the_earth_get_warmer/why_does_the_earth_get_warmer.html">Why
 does the Earth get warmer?</a></td>
-<td><code>ClimateBox</code>, <code>ClimateYear</code></td>
+<td><code>ClimateYear</code></td>
+</tr>
+<tr>
+<td>Tipping points</td>
+<td><a href="../exercises/docs/level-3/2_an_earth_without_air/an_earth_without_air.html">An
+Earth without air</a></td>
+<td></td>
 </tr>
 <tr>
 <td>A sea that rises</td>
 <td><a href="../exercises/docs/level-1/1_will_this_dike_hold/will_this_dike_hold.html">Will
-this dike hold?</a></td>
-<td></td>
+this dike hold?</a>, <a href="../exercises/docs/level-2/2_below_the_storm/below_the_storm.html">Which
+part of the Netherlands is below the storm?</a></td>
+<td><code>ElevationGrid</code></td>
+</tr>
+<tr>
+<td>Rivers and floods</td>
+<td><a href="../exercises/docs/level-3/4_rain_to_maastricht/rain_to_maastricht.html">When
+does the rain from the Ardennes reach Maastricht?</a></td>
+<td><code>Watershed</code></td>
 </tr>
 <tr>
 <td><strong>Not yet</strong></td>
@@ -230,12 +260,10 @@ droughts</td>
 </tr>
 </tbody>
 </table>
-<p><strong>In other subjects:</strong> <a href="https://jquanta.dev/physics/exercises/docs/level-3/5_an_earth_without_air/an_earth_without_air.html">An
-Earth without air</a> and <a href="https://jquanta.dev/physics/exercises/docs/level-3/17_the_year_without_a_summer/the_year_without_a_summer.html">The
-year without a summer</a> in physics, and <a href="https://jquanta.dev/geography/exercises/docs/level-2/3_below_the_storm/below_the_storm.html">Which
-part of the Netherlands is below the storm?</a>, <a href="https://jquanta.dev/geography/exercises/docs/level-3/2_rain_to_maastricht/rain_to_maastricht.html">When
-does the rain from the Ardennes reach Maastricht?</a>, and <a href="https://jquanta.dev/geography/exercises/docs/level-1/3_continents_that_fit/continents_that_fit.html">Continents
-that fit</a>, in geography.</p>
+<p><strong>In other subjects:</strong> short exercises to begin with: <a href="https://jquanta.dev/physics/exercises/docs/level-1/17_how_warm_should_the_earth_be/how_warm_should_the_earth_be.html">How
+warm should the Earth be?</a> in physics, and <a href="https://jquanta.dev/geography/exercises/docs/level-1/4_how_much_water_is_a_shower/how_much_water_is_a_shower.html">How
+much water is a shower?</a> in geography. Also in geography: <a href="https://jquanta.dev/geography/exercises/docs/level-1/3_continents_that_fit/continents_that_fit.html">Continents
+that fit</a>, about the ground that moves.</p>
 <h2 id="choose-an-exercise">Choose an exercise</h2>
 <p>Short on time? After the step in the last column, students have the
 answer to the main question.</p>
@@ -279,6 +307,13 @@ Where is the hurricane headed next?</a></td>
 <td>An <code>interface</code>, records, lists, a fair test</td>
 <td>Step 5</td>
 </tr>
+<tr>
+<td><a href="../exercises/docs/level-2/2_below_the_storm/below_the_storm.html">2.
+Which part of the Netherlands is below the storm?</a></td>
+<td>The height of land and sea, the rising sea, dikes</td>
+<td>A set, a queue, letting water run over a map</td>
+<td>Step 3</td>
+</tr>
 </tbody>
 </table>
 <h3 id="level-3-from-about-17-years-old">Level 3: from about 17 years
@@ -300,15 +335,44 @@ Why does the Earth get warmer?</a></td>
 <td>A simulation that remembers something, an <code>EnumSet</code></td>
 <td>Step 5</td>
 </tr>
+<tr>
+<td><a href="../exercises/docs/level-3/2_an_earth_without_air/an_earth_without_air.html">2.
+An Earth without air</a></td>
+<td>Radiation, the greenhouse effect, tipping points</td>
+<td>Binary search, a simulation, from an empty file</td>
+<td>Step 4</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/level-3/3_the_year_without_a_summer/the_year_without_a_summer.html">3.
+The year without a summer</a></td>
+<td>Energy balance, heat capacity, why the sea is slow</td>
+<td>Records, a simulation of ten years, one method for three planets,
+from an empty file</td>
+<td>Step 5</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/level-3/4_rain_to_maastricht/rain_to_maastricht.html">4.
+When does the rain from the Ardennes reach Maastricht?</a></td>
+<td>River basins, why a flood comes later than the rain</td>
+<td>Lists of numbers, a model with buckets, finding the best value</td>
+<td>Step 4</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Do these first:</strong> it helps to do</p>
 <ul>
 <li>Will this dike hold? before Which part of the Netherlands is below
-the storm?, in JQuanta Geography. First the dike, and then the land
-behind it</li>
-<li>An Earth without air, in JQuanta Physics, before Why does the Earth
-get warmer?, if you want to know how greenhouse gases work inside</li>
+the storm? First the dike, and then the land behind it</li>
+<li><a href="https://jquanta.dev/physics/exercises/docs/level-1/17_how_warm_should_the_earth_be/how_warm_should_the_earth_be.html">How
+warm should the Earth be?</a>, in JQuanta Physics, before An Earth
+without air. It is the first step, for level 1</li>
+<li>An Earth without air before The year without a summer. It is the
+same Earth</li>
+<li>An Earth without air before Why does the Earth get warmer?, if you
+want to know how greenhouse gases work inside</li>
+<li><a href="https://jquanta.dev/geography/exercises/docs/level-1/4_how_much_water_is_a_shower/how_much_water_is_a_shower.html">How
+much water is a shower?</a>, in JQuanta Geography, before When does the
+rain from the Ardennes reach Maastricht?</li>
 </ul>
 <h2 id="do-it-for-real">Do it for real</h2>
 <table>
@@ -333,10 +397,36 @@ It bends away!</td>
 <td>A playground, a ball</td>
 </tr>
 <tr>
+<td>Which part of the Netherlands is below the storm?</td>
+<td>Make a landscape with a deep hole behind a wall. Fill the tray with
+water, slowly, and see when the hole gets wet</td>
+<td>A tray, clay, water</td>
+</tr>
+<tr>
 <td>Why does the Earth get warmer?</td>
 <td>Fill two glasses with water, a small and a large one, and put them
 in the Sun. Measure every ten minutes. The large one is the sea</td>
 <td>Two glasses, a thermometer</td>
+</tr>
+<tr>
+<td>An Earth without air</td>
+<td>On a cold evening, hold your hand above the ground in the open, and
+under a tree. Or compare the frost on the grass in both places the next
+morning. The tree is a blanket</td>
+<td>A clear, cold night</td>
+</tr>
+<tr>
+<td>The year without a summer</td>
+<td>Put a glass of water and an empty glass in the fridge, each with a
+thermometer. Write down both temperatures every two minutes. Which one
+follows the fridge, and which one is late?</td>
+<td>Two glasses, two thermometers, a fridge</td>
+</tr>
+<tr>
+<td>When does the rain from the Ardennes reach Maastricht?</td>
+<td>Make a small hole in a cup, pour water in it all at once, and write
+down every ten seconds how much came out</td>
+<td>Cups, a measuring jug, a stopwatch</td>
 </tr>
 </tbody>
 </table>
@@ -351,9 +441,17 @@ it?</li>
 <li><strong>Where is the hurricane headed next?, step 3:</strong> the
 wind doesn&#39;t blow from high to low pressure. Why does it feel
 wrong?</li>
+<li><strong>Which part of the Netherlands is below the storm?, step
+2:</strong> why does one meter matter so much here, and hardly in a
+country with mountains?</li>
 <li><strong>Why does the Earth get warmer?, step 5:</strong> smoke makes
 people ill, and it cools the Earth. What happens when the air gets
 clean?</li>
+<li><strong>The year without a summer, step 4:</strong> the haze was at
+its thickest in July 1815. When was it the coldest?</li>
+<li><strong>When does the rain from the Ardennes reach Maastricht?, step
+1:</strong> the rain had two tops. Where did the second top of the river
+go?</li>
 </ul>
 <p><strong>Can you trust the numbers?</strong></p>
 <ul>
@@ -362,8 +460,19 @@ for less than 200 years. How can a table say something about 10,000
 years?</li>
 <li><strong>Where is the hurricane headed next?, step 4:</strong> each
 forecast wins on one day. How can you use that to mislead people?</li>
+<li><strong>Which part of the Netherlands is below the storm?, step
+5:</strong> the real flood was about ten times smaller. Is our map
+wrong, or does it answer another question?</li>
 <li><strong>Why does the Earth get warmer?, step 4:</strong> the model
 gets a bit too warm. Is it wrong, or good enough?</li>
+<li><strong>An Earth without air, step 4:</strong> we chose the number
+0.78 because it gives the right answer. What does the program prove
+then?</li>
+<li><strong>The year without a summer, step 6:</strong> the summer of
+1816 fits exactly. Is that proof?</li>
+<li><strong>When does the rain from the Ardennes reach Maastricht?, step
+4:</strong> the total is right, but the parts aren&#39;t. When is a model
+like this good enough?</li>
 </ul>
 <p><strong>What would you choose?</strong></p>
 <ul>
@@ -375,15 +484,19 @@ city to leave?</li>
 <li><strong>Why does the Earth get warmer?, step 6:</strong> who should
 begin: the countries that burned the most in the past, or the ones that
 burn the most now?</li>
+<li><strong>When does the rain from the Ardennes reach Maastricht?, step
+7:</strong> you have money for a better warning, or for more room for
+the river. What do you choose?</li>
 </ul>
 <h2 id="solutions-and-tests">Solutions and tests</h2>
 <p>The complete programs are on the branch <code>solutions</code>: <a href="https://github.com/jquanta/jquanta-climate/tree/solutions/exercises/src/main/java/jquanta/climate/exercises">see
 the solutions</a>, in a folder for each level, <a href="https://github.com/jquanta/jquanta-climate/tree/solutions/exercises/src/test/java/jquanta/climate/exercises">see
 their tests</a>, or <a href="https://github.com/jquanta/jquanta-climate/archive/refs/heads/solutions.zip">download
 everything</a> to run them yourself.</p>
-<p><strong>Tests for students:</strong> every exercise comes with tests
-for the methods that students fill in. They switch them on
-themselves.</p>
+<p><strong>Tests for students:</strong> an exercise with methods to fill
+in comes with tests for them, and students switch them on themselves. An
+Earth without air and The year without a summer start with an empty
+file, so there, the answers are on the page.</p>
 <nav><a class="home" href="../index.html">← JQuanta Climate</a></nav>
 </body>
 </html>
