@@ -3,6 +3,9 @@ package jquanta.climate.coast;
 import org.djunits.quantity.*;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class CoastTest {
@@ -34,6 +37,17 @@ public class CoastTest {
             assertTrue(after.level().gt(before.level()));
         }
         assertEquals(4.40, StormSurge.VLISSINGEN.get(8).level().si(), 1e-9);
+    }
+
+    @Test
+    public void testReadTheSea() {
+        List<SeaLevel> levels = SeaLevel.fromResource("/coast/sea.csv");
+        assertEquals(3, levels.size());
+        assertEquals(LocalDateTime.of(2023, 12, 1, 0, 10), levels.get(1).time());
+        assertEquals(-0.87, levels.get(1).measured().si(), 1e-9);
+        assertEquals(-0.99, levels.get(1).tide().si(), 1e-9);
+        assertThrows(IllegalArgumentException.class, () -> SeaLevel.fromResource("/coast/no_tide.csv"));
+        assertThrows(IllegalArgumentException.class, () -> SeaLevel.fromResource("/coast/no_file.csv"));
     }
 
     private static Length meters(double number) {

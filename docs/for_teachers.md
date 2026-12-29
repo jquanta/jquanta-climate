@@ -1,6 +1,6 @@
 # For teachers: choose a climate exercise
 
-**Seven exercises in which students answer a question about storms and the climate, with real data and a program of their own. This page helps you choose one, prepare it and discuss it.**
+**Eight exercises in which students answer a question about storms and the climate, with real data and a program of their own. This page helps you choose one, prepare it and discuss it.**
 
 **Read first:** [For teachers and parents](https://jquanta.dev/docs/for_teachers.html) has everything that is the same for every subject: how you can help, how to install it, and what the three levels mean.
 
@@ -11,13 +11,13 @@
 - **They are new to Java:** begin with [The race](https://jquanta.dev/physics/exercises/docs/level-1/1_the_race/the_race.html) in JQuanta Physics. That program is almost finished. After that, do Will this dike hold?: most methods are one line each.
 - **They know some Java:** choose what fits your lesson. Level 2 and 3 don't need level 1.
 
-**The maths:** level 1 needs a slope, chance, and counting zeros: 10, 100, 1,000. Level 2 needs averages, percentages, angles and a slope. Level 3 needs a fourth power, a logarithm, and a model that goes on in small steps. Java does the hard parts.
+**The maths:** level 1 needs a slope, chance, and counting zeros: 10, 100, 1,000. Level 2 needs averages, percentages, angles and a slope, and the exercise about the tide needs a sine and a cosine. Level 3 needs a fourth power, a logarithm, and a model that goes on in small steps. Java does the hard parts.
 
 ## What is different here
 
 **You can't do the experiment.** Nobody can stop a hurricane, or make a second Earth without people. So climate scientists build a model, and compare it with what happened. In every exercise, students do the same, and they see where their model is wrong.
 
-**The data are real.** Students work with 946 storms, the highest seas of the Netherlands, the rain of July 2021, and the temperature of the Earth since 1850. The data are in the download, and they don't change: everybody gets the same answers, also next year. [The table on GitHub](https://github.com/jquanta/jquanta-climate#real-data) shows who made them, and what you may do with them. After the first run, everything works offline, except the map behind the storm and the rain: that is OpenStreetMap. Without internet, it is missing, but the water and the answers are still right.
+**The data are real.** Students work with 946 storms, the highest seas of the Netherlands, the tide at Vlissingen, the rain of July 2021, and the temperature of the Earth since 1850. The data are in the download, and they don't change: everybody gets the same answers, also next year. [The table on GitHub](https://github.com/jquanta/jquanta-climate#real-data) shows who made them, and what you may do with them. After the first run, everything works offline, except the map behind the storm and the rain: that is OpenStreetMap. Without internet, it is missing, but the water and the answers are still right.
 
 **Some of it is about disasters.** 1,836 people died in the Netherlands in 1953, 1,392 in hurricane Katrina, and more than 200 in Belgium and Germany in the floods of 2021. If somebody in your class has lived through a flood or a storm, tell them before you start what it is about.
 
@@ -30,8 +30,8 @@ Climate science isn't on its own. It takes ideas from several subjects and puts 
 | Subject | The ideas that you need | Where |
 |---|---|---|
 | [Physics](https://jquanta.dev/physics/) | Speed, pressure, force, heat that is radiated. [How warm should the Earth be?](https://jquanta.dev/physics/exercises/docs/level-1/17_how_warm_should_the_earth_be/how_warm_should_the_earth_be.html) is a short start | All exercises, except the two about water on land |
-| [Geography](https://jquanta.dev/geography/) | Latitude and longitude, distances on a round Earth, the coast, rivers. [How much water is a shower?](https://jquanta.dev/geography/exercises/docs/level-1/4_how_much_water_is_a_shower/how_much_water_is_a_shower.html) is a short start | Will this dike hold?, Where is the hurricane headed next?, Which part of the Netherlands is below the storm?, When does the rain from the Ardennes reach Maastricht? |
-| [Maths](https://jquanta.dev/maths/) | Averages, chance, and lines that go on | Will this dike hold?, Where is the hurricane headed next? |
+| [Geography](https://jquanta.dev/geography/) | Latitude and longitude, distances on a round Earth, the coast, rivers. [How much water is a shower?](https://jquanta.dev/geography/exercises/docs/level-1/4_how_much_water_is_a_shower/how_much_water_is_a_shower.html) is a short start | Will this dike hold?, Where is the hurricane headed next?, Which part of the Netherlands is below the storm?, When is it high tide tomorrow?, When does the rain from the Ardennes reach Maastricht? |
+| [Maths](https://jquanta.dev/maths/) | Averages, chance, lines that go on, and waves | Will this dike hold?, Where is the hurricane headed next?, When is it high tide tomorrow? |
 | [Chemistry](https://jquanta.dev/chemistry/) | Burning coal, oil and gas gives CO₂ | Why does the Earth get warmer? |
 
 ## What it covers
@@ -42,6 +42,8 @@ The topics below come back in geography and physics. An exercise shows one part 
 |---|---|---|
 | Storms at sea, and dikes | [Will this dike hold?](../exercises/docs/level-1/1_will_this_dike_hold/will_this_dike_hold.md) | `StormSurge`, `Dike` |
 | How rare is rare: once in 100 years | [Will this dike hold?](../exercises/docs/level-1/1_will_this_dike_hold/will_this_dike_hold.md) | `StormSurge` |
+| The tide, the Moon and the Sun | [When is it high tide tomorrow?](../exercises/docs/level-2/3_when_is_it_high_tide_tomorrow/when_is_it_high_tide_tomorrow.md) | `SeaLevel` |
+| What a storm adds to the tide | [When is it high tide tomorrow?](../exercises/docs/level-2/3_when_is_it_high_tide_tomorrow/when_is_it_high_tide_tomorrow.md) | `SeaLevel` |
 | Pressure, wind and the turning Earth | [Where is the hurricane headed next?](../exercises/docs/level-2/1_where_is_the_hurricane_headed/where_is_the_hurricane_headed.md) | `PressureField`, `Coriolis` |
 | Hurricanes, and how sure a forecast is | [Where is the hurricane headed next?](../exercises/docs/level-2/1_where_is_the_hurricane_headed/where_is_the_hurricane_headed.md) | `HurricaneTrack` |
 | Greenhouse gases and the energy of the Earth | [Why does the Earth get warmer?](../exercises/docs/level-3/1_why_does_the_earth_get_warmer/why_does_the_earth_get_warmer.md), [An Earth without air](../exercises/docs/level-3/2_an_earth_without_air/an_earth_without_air.md) | `ClimateBox`, `ClimateYear`. `Heat` is in JQuanta Physics |
@@ -69,6 +71,7 @@ Short on time? After the step in the last column, students have the answer to th
 |---|---|---|---|
 | [1. Where is the hurricane headed next?](../exercises/docs/level-2/1_where_is_the_hurricane_headed/where_is_the_hurricane_headed.md) | Pressure, wind, and what the turning Earth does | An `interface`, records, lists, a fair test | Step 5 |
 | [2. Which part of the Netherlands is below the storm?](../exercises/docs/level-2/2_below_the_storm/below_the_storm.md) | The height of land and sea, the rising sea, dikes | A set, a queue, letting water run over a map | Step 3 |
+| [3. When is it high tide tomorrow?](../exercises/docs/level-2/3_when_is_it_high_tide_tomorrow/when_is_it_high_tide_tomorrow.md) | The tide, spring tide and neap tide, the surge of a storm | Dates and times, finding a wave in real numbers, learning and testing | Step 5 |
 
 ### Level 3: from about 17 years old
 
@@ -82,6 +85,7 @@ Short on time? After the step in the last column, students have the answer to th
 **Do these first:** it helps to do
 
 - Will this dike hold? before Which part of the Netherlands is below the storm? First the dike, and then the land behind it
+- Will this dike hold? before When is it high tide tomorrow? Then they know how rare the storm of 1953 is
 - [How warm should the Earth be?](https://jquanta.dev/physics/exercises/docs/level-1/17_how_warm_should_the_earth_be/how_warm_should_the_earth_be.html), in JQuanta Physics, before An Earth without air. It is the first step, for level 1
 - An Earth without air before The year without a summer. It is the same Earth
 - An Earth without air before Why does the Earth get warmer?, if you want to know how greenhouse gases work inside
@@ -94,6 +98,7 @@ Short on time? After the step in the last column, students have the answer to th
 | Will this dike hold? | Build two dikes of wet sand in a tray, a steep one and a flat one. Make waves with a ruler. On which one do they come higher? | A tray, sand, water, a ruler |
 | Where is the hurricane headed next? | Two students sit on a merry-go-round, and roll a ball to each other. It bends away! | A playground, a ball |
 | Which part of the Netherlands is below the storm? | Make a landscape with a deep hole behind a wall. Fill the tray with water, slowly, and see when the hole gets wet | A tray, clay, water |
+| When is it high tide tomorrow? | Look up tomorrow's high tide for a harbor near you, and the one of the day after. How many minutes later is it? Then write down for a week at what time the Moon is in the south. It gets later by about as much | The tide table of a harbor, a compass |
 | Why does the Earth get warmer? | Fill two glasses with water, a small and a large one, and put them in the Sun. Measure every ten minutes. The large one is the sea | Two glasses, a thermometer |
 | An Earth without air | On a cold evening, hold your hand above the ground in the open, and under a tree. Or compare the frost on the grass in both places the next morning. The tree is a blanket | A clear, cold night |
 | The year without a summer | Put a glass of water and an empty glass in the fridge, each with a thermometer. Write down both temperatures every two minutes. Which one follows the fridge, and which one is late? | Two glasses, two thermometers, a fridge |
@@ -108,6 +113,7 @@ Short on time? After the step in the last column, students have the answer to th
 - **Will this dike hold?, step 4:** "once in 100 years" is more likely than not in one life. What would be better words for it?
 - **Where is the hurricane headed next?, step 3:** the wind doesn't blow from high to low pressure. Why does it feel wrong?
 - **Which part of the Netherlands is below the storm?, step 2:** why does one meter matter so much here, and hardly in a country with mountains?
+- **When is it high tide tomorrow?, step 2:** the numbers know that there is a Moon. What else could you find in a list of numbers, without looking for it?
 - **Why does the Earth get warmer?, step 5:** smoke makes people ill, and it cools the Earth. What happens when the air gets clean?
 - **The year without a summer, step 4:** the haze was at its thickest in July 1815. When was it the coldest?
 - **When does the rain from the Ardennes reach Maastricht?, step 1:** the rain had two tops. Where did the second top of the river go?
@@ -117,6 +123,8 @@ Short on time? After the step in the last column, students have the answer to th
 - **Will this dike hold?, step 1:** people have measured for less than 200 years. How can a table say something about 10,000 years?
 - **Where is the hurricane headed next?, step 4:** each forecast wins on one day. How can you use that to mislead people?
 - **Which part of the Netherlands is below the storm?, step 5:** the real flood was about ten times smaller. Is our map wrong, or does it answer another question?
+- **When is it high tide tomorrow?, step 1:** four high tides were wrong, but no number was. When may you throw a number away?
+- **When is it high tide tomorrow?, step 5:** one day was right to the minute. Why does that prove so little?
 - **Why does the Earth get warmer?, step 4:** the model gets a bit too warm. Is it wrong, or good enough?
 - **An Earth without air, step 4:** we chose the number 0.78 because it gives the right answer. What does the program prove then?
 - **The year without a summer, step 6:** the summer of 1816 fits exactly. Is that proof?
@@ -125,6 +133,7 @@ Short on time? After the step in the last column, students have the answer to th
 **What would you choose?**
 
 - **Will this dike hold?, step 5:** a higher dike costs money and houses. How safe is safe enough, and who pays?
+- **When is it high tide tomorrow?, step 6:** a storm barrier also stops the ships. You are not sure that the sea gets too high. When do you close it?
 - **Where is the hurricane headed next?, step 6:** if you warn too often, people stay at home the next time. When do you tell a city to leave?
 - **Why does the Earth get warmer?, step 6:** who should begin: the countries that burned the most in the past, or the ones that burn the most now?
 - **When does the rain from the Ardennes reach Maastricht?, step 7:** you have money for a better warning, or for more room for the river. What do you choose?
