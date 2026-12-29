@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JQuanta Climate</title>
+  <meta name="description" content="Find out how storms and the climate work, in Java, with real data. Exercises to discover weather, climate and programming.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jquanta.dev/climate/">
+  <meta property="og:site_name" content="JQuanta Climate">
+  <meta property="og:title" content="JQuanta Climate: find out how storms and the climate work">
+  <meta property="og:description" content="Discover weather, climate and programming together, in Java. Free for everybody.">
+  <meta property="og:image" content="https://jquanta.dev/climate/docs/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="JQuanta Climate. A map of the Gulf of Mexico with the roads of eight hurricanes. The one of Katrina, to New Orleans, is orange">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="exercises/docs/exercise.css">
+  <link rel="stylesheet" href="https://jquanta.dev/shared/homepage.css">
+  <script src="https://jquanta.dev/shared/homepage.js" defer></script>
+  <style>
+    /* The colors of the picture. All other styling is shared with our other sites */
+    :root { --tint: light-dark(#ddefee, #1f4543); }
+    .sea { fill: var(--tint); }
+    .land { fill: var(--box); stroke: var(--soft); stroke-linejoin: round; }
+    .road { fill: none; stroke: var(--soft); stroke-width: 1.8; stroke-dasharray: 5 4; stroke-linejoin: round; }
+    .road.here { stroke: var(--accent); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; }
+    .eye { fill: var(--bg); stroke: var(--accent); stroke-width: 5; }
+    .arm { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; }
+    .end { fill: var(--text); stroke: var(--bg); stroke-width: 2; }
+    .sheet { fill: none; stroke: var(--text); stroke-width: 3; }
+  </style>
+  <script>
+    // Light or dark, if you have chosen one here or on one of the other websites
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+  </script>
+</head>
+<body>
+<a class="up" href="https://jquanta.dev/">← All sciences</a>
+<button class="theme" type="button" hidden></button>
+<main>
+  <div class="hero">
+    <div>
+      <div class="name long">
+        <h1>JQuanta Climate</h1>
+        <a class="stamp" href="#types"><strong>Strongly typed</strong> with storms and warming</a>
+      </div>
+      <p class="lead"><strong>Find out how storms and the climate work, in Java.</strong> You start with a question about a dike, a hurricane or the Sun, and find the answer with a small program and real data.</p>
+      <p class="go"><a class="main" href="exercises/docs/level-1/1_will_this_dike_hold/will_this_dike_hold.html">Start with exercise 1</a> <a href="https://github.com/jquanta/jquanta-climate">See the code on GitHub</a></p>
+    </div>
+    <figure>
+      <svg viewBox="-4 0 294 300" aria-hidden="true"><clipPath id="sheet"><rect width="286" height="292" rx="8"/></clipPath><g clip-path="url(#sheet)"><rect class="sea" width="286" height="292"/><path class="land" d="M319 250L317 253L309 253L304 253L303 249L305 247L313 248L317 248ZM209 254L207 256L201 254L196 251L197 248L201 247L203 248L210 249L215 251L216 254ZM251 234L260 235L261 233L269 234L274 236L277 236L279 240L284 239L284 242L288 243L293 247L289 251L285 248L280 249L277 248L275 250L271 251L270 248L267 250L263 257L260 255L260 252L253 251L249 251L243 251L238 252L233 249L234 246L243 247L250 248L254 246L249 242L249 238L243 236L246 233ZM183 203L186 207L195 206L199 209L207 215L213 220L216 220L222 222L221 225L229 225L236 229L235 232L228 233L222 234L215 233L201 234L208 228L204 225L198 225L194 222L192 216L186 216L177 213L174 211L162 210L158 207L162 205L153 204L146 210L142 210L140 212L135 214L131 213L136 209L138 206L143 203L148 201L155 200L157 199L166 200L173 200ZM203 193L201 194L199 187L195 184L197 178L200 178L203 187ZM201 163L190 164L189 160L194 160L200 160ZM209 163L207 170L205 169L205 163L201 159L201 158ZM77 -30L90 -30L102 -30L99 -30L108 -30L118 -30L125 -30L140 -30L154 -30L167 -30L160 -30L167 -30L166 -30L147 -30L134 -30L123 -30L121 -30L111 -30L108 -30L97 -30L83 -30L76 -30L64 -30L52 -30L41 -30L38 -30L51 -30L56 -30L60 -30L74 -30L92 -30L101 -30L108 -30L121 -30L131 -30L147 -30L157 -30L156 -30L159 -30L166 -30L180 -30L188 -30L193 -30L188 -30L181 -30L197 -30L208 -30L213 -30L206 -30L194 -30L205 -30L201 -30L198 -30L205 -30L221 -30L231 -30L239 -30L248 -30L260 -30L263 -30L280 -30L283 -30L292 -30L299 -30L313 -30L320 -30L311 -30L303 -30L291 -30L277 -30L266 -30L274 -30L290 -30L310 -30L320 -30L314 -30L320 -30L315 -30L304 -30L306 -30L296 -30L286 -30L275 -30L270 -30L269 -30L268 -24L272 -17L276 -16L275 -21L278 -18L277 -15L270 -13L266 -13L258 -11L254 -10L249 -9L240 -6L255 -8L258 -6L244 -2L238 -2L238 -3L235 0L238 1L236 10L229 20L228 16L226 16L223 13L225 19L227 22L227 26L224 31L219 41L218 40L221 32L216 27L215 17L213 22L215 30L209 28L215 32L216 44L219 45L220 49L221 61L215 70L205 73L198 80L193 81L189 85L187 89L177 97L171 102L166 109L165 117L167 125L170 134L174 142L174 147L179 159L179 167L178 171L176 178L173 179L168 178L167 173L163 170L158 161L153 153L152 149L154 141L151 135L143 126L140 124L130 129L128 129L123 123L117 121L106 122L98 121L90 122L86 123L88 126L88 131L90 133L88 134L85 133L81 135L74 135L67 129L58 130L51 127L45 128L37 131L28 139L18 144L13 149L11 154L11 162L11 167L13 170L9 180L8 188L7 202L6 207L8 213L11 218L13 226L19 233L21 239L25 244L36 247L40 251L48 248L55 247L63 246L69 244L75 240L77 234L78 225L80 222L86 219L97 217L105 217L111 216L113 218L113 223L108 230L106 236L107 238L106 242L103 250L101 248L99 248L99 249L101 249L101 252L99 256L100 258L99 262L100 263L98 268L96 270L95 271L93 274L96 276L97 275L100 276L101 276L103 274L106 274L106 275L108 275L112 276L117 275L120 274L121 273L124 274L127 274L129 274L131 273L136 275L137 275L140 277L143 279L146 280L149 283L148 284L148 286L149 290L146 293L145 297L145 302L146 304L146 309L144 310L143 314L144 317L142 319L143 322L144 324L146 325L150 325L155 325L158 325L162 325L163 325L165 325L170 325L174 325L180 325L184 325L189 325L194 325L198 325L201 325L205 325L210 325L217 325L221 325L223 325L229 322L235 322L236 320L243 321L251 316L255 314L259 309L263 309L265 312L264 315L263 318L258 319L261 323L261 325L256 325L260 325L264 325L266 325L263 325L263 323L275 319L274 315L277 311L280 318L287 319L294 324L294 325L303 325L313 325L319 325L320 325L310 325L303 325L300 325L309 325L319 325L315 325L304 325L298 325L289 325L285 325L288 325L294 325L290 325L282 325L277 325L268 325L267 325L263 325L252 325L241 325L228 325L225 325L228 325L223 325L222 325L226 325L236 325L222 325L231 325L234 325L245 325L250 325L244 325L241 325L234 325L237 325L241 325L245 325L242 325L246 325L252 325L258 325L263 325L260 325L263 325L262 325L268 325L269 325L273 325L276 325L273 325L263 325L243 325L226 325L218 325L214 325L216 325L208 325L198 325L189 325L185 325L182 325L174 325L167 325L170 325L166 325L169 325L177 325L182 325L180 325L176 325L170 325L172 325L170 325L174 325L176 325L179 325L184 325L191 325L189 325L193 325L195 325L200 325L204 325L207 325L204 325L206 325L203 325L205 325L204 325L200 325L197 325L195 325L197 325L195 325L193 325L188 325L184 325L182 325L178 325L176 325L175 325L179 325L177 325L175 325L171 325L169 325L168 325L165 325L163 325L159 325L156 325L152 325L151 325L145 325L143 325L145 325L142 325L138 325L134 325L131 325L130 325L128 325L125 325L123 325L125 325L122 324L124 322L121 319L116 315L114 312L110 309L105 304L106 303L108 304L108 303L107 300L104 299L103 302L97 302L94 301L90 299L84 298L82 296L77 294L70 294L66 292L61 288L50 277L45 274L37 271L32 272L24 276L19 277L12 274L5 272L-4 267L-12 266L-23 261L-30 256L-30 254L-30 250L-30 245L-30 239L-30 233L-30 228L-30 227L-30 224L-30 221L-30 218L-30 213L-30 209L-30 203L-30 193L-30 185L-30 178L-30 174L-30 171L-30 164L-30 162L-30 156L-30 149L-30 142L-30 137L-30 133L-30 125L-30 116L-30 112L-30 107L-30 105L-30 109L-30 115L-30 123L-30 128L-30 136L-30 138L-30 143L-30 150L-30 152L-30 156L-30 162L-30 172L-30 177L-30 182L-30 187L-30 192L-30 197L-30 199L-30 203L-30 196L-30 190L-30 185L-30 183L-30 175L-30 169L-30 166L-30 161L-30 162L-30 159L-30 157L-30 150L-30 146L-30 141L-30 133L-30 130L-30 123L-30 116L-30 107L-30 96L-30 90L-30 84L-30 82L-30 79L-30 75L-30 74L-30 72L-30 66L-30 54L-30 37L-30 34L-30 30L-30 20L-30 9L-30 2L-30 -8L-30 -19L-30 -29L-29 -30L-14 -30L1 -30L-1 -30L8 -30L23 -30L29 -30L37 -30L41 -30L31 -30L20 -30L32 -30L45 -30L55 -30L68 -30L59 -30Z"/><path class="road" d="M466 323L453 321L440 319L427 316L411 312L394 305L375 293L363 282L354 271L347 257L340 241L332 227L327 220L324 214L320 207L318 205L317 204L317 203L315 206L315 206L315 206L309 208L302 209L296 208L291 206L283 205L275 203L268 197L262 189L255 183L248 175L241 166L235 159L230 154L225 146L222 140L223 137L225 136L225 137L224 140L223 146L219 153L215 159L211 167L211 171L209 173L207 177L200 177L193 178L184 179L174 180L160 178L145 174L128 170L113 164L101 154L90 143L77 130L66 117L61 102L63 90L68 79L74 71L82 62L92 52L104 41L116 31L133 23L150 19M615 334L605 329L595 324L584 320L573 316L562 313L550 310L538 306L528 302L518 299L509 296L501 293L491 289L481 285L472 282L464 280L455 278L446 277L436 277L424 276L412 275L403 274L393 274L382 273L371 272L357 271L344 270L331 268L318 265L304 263L291 262L279 261L267 258L254 252L242 246L233 241L224 234L215 230L206 227L194 225L185 219L180 212L178 205L178 200L180 196L183 189L187 185L190 181L193 178L194 174L194 174L189 174L183 178L175 180L166 184L157 185L150 185L144 187L138 190L131 194L124 198L117 203L110 208L101 212L92 214L82 216L73 217L62 217L52 214L45 212L37 209L32 205L28 204L24 202L20 201L15 201L7 203L0 207L-7 210L-14 214L-20 217M111 215L116 209L123 205L131 203L139 199L145 190L146 182L140 181L133 181L139 180L140 179L141 178L142 177L145 175L147 174L150 174L154 174M238 234L218 224L199 214L179 205L162 199L146 190L131 180L123 170L115 163L110 155L109 148L113 144L121 143L128 141L137 138L141 138L143 138L142 141L139 141L133 137L122 132L109 128L94 123L79 114L65 104L55 98L47 89L44 73L45 57L51 44L58 31L69 21M337 221L336 216L333 215L327 217L322 221L315 225L311 228L303 225L288 221L276 218L259 216L244 216L227 213L210 210L195 210L178 204L161 199L146 191L136 184L128 178L121 169L116 160L115 153L116 144L120 134L130 123L146 108L165 97L187 83L216 71L242 75L257 79L272 85M611 325L593 321L571 316L548 310L527 302L507 297L490 292L471 287L453 279L436 270L419 261L404 253L390 245L380 234L373 225L367 215L359 206L350 199L341 191L333 186L326 182L316 177L306 173L293 171L279 172L266 173L252 174L236 175L220 175L204 175L186 175L168 173L149 171L131 167L114 163L100 156L86 149L78 142L70 134L66 124L67 115L72 108L78 101L86 93L98 84L114 75L141 63M712 336L698 335L683 333L667 330L652 327L636 323L620 320L603 316L586 313L567 310L548 308L530 305L512 302L496 298L480 294L465 289L451 284L436 279L423 276L409 273L396 271L381 269L368 266L353 262L339 259L325 255L312 251L302 253L291 251L279 247L269 245L256 243L244 240L235 234L229 227L218 224L207 219L199 213L189 204L178 197L167 191L156 184L147 182L139 178L130 172L122 167L116 158L110 152L104 145L99 138L97 133L95 127L93 121L93 118L92 118L98 118L101 114L107 115L113 116L118 117L127 117L139 118L150 119L162 119"/><path class="road here" d="M227 200L221 197L216 193L213 185L210 175L202 169L195 168L189 167L183 167L177 170L167 175L160 179L154 181L147 184L141 186L134 186L128 185L122 182L114 178L105 172L96 166L90 156L86 145L86 131L86 113L91 96L96 78L102 60L112 44L128 24L151 5"/><g transform="translate(154 181)"><circle class="eye" r="7.5"/><path class="arm" d="M8 -2C13 -10 7 -17 -3 -16M-8 2C-13 10 -7 17 3 16"/></g></g><circle class="end" cx="82" cy="126" r="5"/><rect class="sheet" x="1.5" y="1.5" width="283" height="289" rx="7"/></svg>
+      <figcaption><strong>Where next?</strong> On Friday 26 August 2005, hurricane Katrina was here. Seven older storms had come close to this place, and each of them went its own way. Three days later, she reached New Orleans. <a href="exercises/docs/level-2/1_where_is_the_hurricane_headed/where_is_the_hurricane_headed.html">Could you have known?</a></figcaption>
+    </figure>
+  </div>
+
+  <h2 id="goal">Our goal</h2>
+  <div class="text">
+    <p><strong>We want young people to discover the climate and programming together, because each makes the other easier to understand.</strong></p>
+    <p>The Earth is too large for a laboratory, and it is too slow to wait for. You can’t stop a hurricane, or try another climate for a hundred years. But in a program, you can. You let a volcano explode, or raise the sea by a meter, and look at what happens.</p>
+    <p>That is why we want:</p>
+    <ul>
+      <li><strong>Questions first.</strong> Every exercise starts with something that you want to know, not with a formula.</li>
+      <li><strong>Real data.</strong> Real storms, real heights of the sea, and the real temperature of the Earth. You always see <a href="https://github.com/jquanta/jquanta-climate#real-data">where they come from</a>, and how sure we are.</li>
+      <li><strong>A model is never the Earth.</strong> You compare your answer with what people measured, and you find out where your program is wrong.</li>
+      <li><strong>Mistakes that help you.</strong> If you mix up a temperature and a warming, Java tells you before your program runs.</li>
+      <li><strong>Free for everybody.</strong> Use it at home or at school, change it, and share it.</li>
+    </ul>
+    <p>It is made for learning, from about 13 years old, and for the parents and teachers who help. <a href="docs/for_teachers.html">For teachers</a> shows which exercise fits your lesson, and what it needs from physics, geography and maths.</p>
+  </div>
+
+  <h2 id="types">Two degrees isn’t two degrees</h2>
+  <div class="two">
+    <div>
+      <p>If it’s 2 °C outside, an American says that it’s 35.6 °F. But if the Earth gets 2 °C warmer, it gets 3.6 °F warmer. That’s easy to mix up. One is a temperature, and the other is a difference between two temperatures.</p>
+      <p>Here, <code>Temperature</code> and <code>TemperatureDifference</code> are <strong>two different types</strong>. You can add a warming to a temperature. But a warming is not a temperature, and Java knows it.</p>
+    </div>
+    <pre><code>TemperatureDifference warming =
+        ClimateBox.AVERAGE.inTheEnd(2.26);
+
+Temperature right = today.add(warming);
+Temperature wrong = warming;
+
+error: incompatible types:
+TemperatureDifference cannot be
+converted to Temperature</code></pre>
+  </div>
+
+  <h2 id="exercises">The exercises</h2>
+  <div class="tabs" role="tablist" aria-label="Levels" hidden>
+    <button role="tab" id="tab-1" aria-controls="level-1">Level 1 <span>age 13+</span></button>
+    <button role="tab" id="tab-2" aria-controls="level-2">Level 2 <span>age 15+</span></button>
+    <button role="tab" id="tab-3" aria-controls="level-3">Level 3 <span>age 17+</span></button>
+  </div>
+
+  <section class="level" id="level-1" role="tabpanel" aria-labelledby="tab-1">
+  <p class="text"><strong>Level 1.</strong> You need a little bit of Java, or somebody who can help you start. You write short methods, with many hints. The age is only a hint: if you are curious, just try.</p>
+  <ol class="cards">
+    <li><a href="exercises/docs/level-1/1_will_this_dike_hold/will_this_dike_hold.html"><img src="exercises/docs/level-1/1_will_this_dike_hold/dike.svg" alt=""><h3>1. Will this dike hold?</h3></a><p>Tonight comes a storm of once in 100 years. Do the people behind the dike have to leave?</p><p class="about">About storms at sea, waves, and chance</p></li>
+  </ol>
+  </section>
+
+  <section class="level" id="level-2" role="tabpanel" aria-labelledby="tab-2">
+  <p class="text"><strong>Level 2.</strong> You combine what you know, and you get fewer hints. Guess before you calculate: many answers are a surprise.</p>
+  <ol class="cards">
+    <li><a href="exercises/docs/level-2/1_where_is_the_hurricane_headed/where_is_the_hurricane_headed.html"><img src="exercises/docs/level-2/1_where_is_the_hurricane_headed/which_way.svg" alt=""><h3>1. Where is the hurricane headed next?</h3></a><p>Three ideas for a forecast, and 542 moments to test them. Which one is the best?</p><p class="about">About pressure, wind, and a fair test</p></li>
+  </ol>
+  </section>
+
+  <section class="level" id="level-3" role="tabpanel" aria-labelledby="tab-3">
+  <p class="text"><strong>Level 3.</strong> You build the heart of the program yourself, and you check it against the real world. Then you decide how far you can trust it.</p>
+  <ol class="cards">
+    <li><a href="exercises/docs/level-3/1_why_does_the_earth_get_warmer/why_does_the_earth_get_warmer.html"><img src="exercises/docs/level-3/1_why_does_the_earth_get_warmer/energy_balance.svg" alt=""><h3>1. Why does the Earth get warmer?</h3></a><p>The Sun, volcanoes, smoke or people? Let the suspects go one by one, and see who did it.</p><p class="about">About energy that comes in and goes out, and a slow sea</p></li>
+  </ol>
+  </section>
+
+  <h2 id="chart">Draw your own chart</h2>
+  <div class="two">
+    <div>
+      <p>How warm was the Earth in every year since 1850? You need three steps:</p>
+      <pre><code>// 1. Create the chart
+SimpleChart chart =
+        new SimpleChart("A warmer Earth");
+chart.setXAxis("Year");
+chart.setYAxis("Degrees warmer");
+
+// 2. Add a dot for every year
+for (ClimateYear year : years) {
+    year.measured().ifPresent(warmer ->
+            chart.addPoint("Measured",
+                    year.year(), warmer.si()));
+}
+
+// 3. Show the chart
+chart.show();</code></pre>
+      <p>In <a href="exercises/docs/level-3/1_why_does_the_earth_get_warmer/why_does_the_earth_get_warmer.html">Why does the Earth get warmer?</a>, you add the lines of nature and of people. Do you need a map? That’s just as easy, with <code>WorldMap</code>.</p>
+    </div>
+    <a href="exercises/docs/level-3/1_why_does_the_earth_get_warmer/why_does_the_earth_get_warmer.html"><img class="chart" src="exercises/docs/level-3/1_why_does_the_earth_get_warmer/who_did_it.png" alt="A line chart from 1850 to 2025. The measured temperature jumps up and down, and climbs after 1960 to about 1.4 degrees. The line with only nature stays close to zero"></a>
+  </div>
+
+  <h2 id="start">Getting started</h2>
+  <div class="text">
+    <p>All you need is a computer, and everything is free. <a href="https://jquanta.dev/docs/getting_started.html">Getting started</a> shows you step by step how to install Java and run your first program.</p>
+    <p>Do you have Java 25 already? <a href="https://github.com/jquanta/jquanta-climate/archive/refs/heads/master.zip">Download everything</a> and begin with <a href="exercises/docs/level-1/1_will_this_dike_hold/will_this_dike_hold.html">Will this dike hold?</a>. The storms and the climate are in the download, so after your first run, you can work without internet.</p>
+    <p>This project has just started. Did you try an exercise? <a href="https://github.com/jquanta/jquanta-climate/issues">Tell us</a> what you liked, and where you got stuck.</p>
+  </div>
+
+  <h2 id="library">The library</h2>
+  <div class="two">
+    <div>
+      <p>In a storm, the sea stands 4.40 meters above normal, against a dike. How hard does it push?</p>
+      <pre><code>Dike dike = Dike.WESTKAPELLE;
+Length sea = new Length(4.40, Length.Unit.m);
+
+Force push = dike.pushOnOneMeter(sea);</code></pre>
+      <p>On every meter of the dike, it pushes with the weight of 33 tons, or five elephants. The library reads the real data, and gives you types that know what they are. The charts and the maps are part of <a href="https://github.com/jquanta/jquanta-common">JQuanta Common</a>, which all subjects share.</p>
+    </div>
+    <dl>
+      <dt>Storms</dt><dd><code>HurricaneTrack</code>, <code>PressureField</code>, <code>Coriolis</code>: the roads of 946 storms, the pressure of the air, and what the turning Earth does</dd>
+      <dt>The coast</dt><dd><code>StormSurge</code>, <code>Dike</code>: how high the sea comes, and what stops it</dd>
+      <dt>Climate</dt><dd><code>ClimateYear</code>, <code>ClimateBox</code>: what warmed or cooled the Earth in every year, and a small Earth that follows it</dd>
+    </dl>
+  </div>
+
+  <h2 id="architecture">The architecture</h2>
+  <p class="text">There are layers. Your program asks a question, and the library reads the data and knows the storms, the sea and the climate. JQuanta Common knows the round Earth, and draws the maps and the charts. A layer never uses the ones above it.</p>
+  <p class="text">Weather and climate use ideas from physics, geography and maths, and put them to work on one planet. <a href="https://jquanta.dev/docs/architecture.html">Read more about the architecture</a>: the layers, what all subjects share, and how to add your own formula.</p>
+
+  <h2 id="buysballot">What did Christophorus Buys Ballot do for the weather?</h2>
+  <div class="text">
+    <p>How do you know that a storm is coming, if you can’t see further than the horizon? <a href="https://en.wikipedia.org/wiki/C._H._D._Buys_Ballot">Christophorus Buys Ballot</a> (1817–1890) was a professor in Utrecht, in the Netherlands. He understood that you need many people, who all look at the same moment. You meet his work here:</p>
+    <ul>
+      <li><strong>The wind and the pressure.</strong> In 1857, he showed with measurements that the wind doesn’t blow straight to the low pressure. In the north, if you stand with your back to the wind, the low pressure is on your left. In <a href="exercises/docs/level-2/1_where_is_the_hurricane_headed/where_is_the_hurricane_headed.html">Where is the hurricane headed next?</a>, you use his law to find out where a hurricane goes.</li>
+      <li><strong>A warning for ships.</strong> In 1854, he started the weather institute of the Netherlands, the KNMI. People sent him the pressure from other places by telegraph, a new invention. From 1864 on, he could <a href="https://www.knmi.nl/kennis-en-datacentrum/uitleg/buys-ballot">warn for storms</a>. You find out what a storm does to the sea in <a href="exercises/docs/level-1/1_will_this_dike_hold/will_this_dike_hold.html">Will this dike hold?</a></li>
+      <li><strong>One language for the whole world.</strong> Air doesn’t stop at a border. In 1873, he became the first chairman of the committee that made countries measure the weather in the same way. Without that, nobody could say how warm the whole Earth is. In <a href="exercises/docs/level-3/1_why_does_the_earth_get_warmer/why_does_the_earth_get_warmer.html">Why does the Earth get warmer?</a>, you use such measurements since 1850.</li>
+    </ul>
+    <p>He also did one of the strangest experiments of his time. In 1845, he put musicians on a train and let them play one note, while others listened next to the track. As the train passed, the note became lower. So sound works as Christian Doppler had said.</p>
+  </div>
+</main>
+<footer>Part of <a href="https://jquanta.dev/">Learn and play with science, in Java</a>, together with <a href="https://jquanta.dev/physics/">JQuanta Physics</a>, <a href="https://jquanta.dev/chemistry/">JQuanta Chemistry</a>, <a href="https://jquanta.dev/biology/">JQuanta Biology</a>, <a href="https://jquanta.dev/geography/">JQuanta Geography</a>, <a href="https://jquanta.dev/maths/">JQuanta Maths</a> and <a href="https://jquanta.dev/music/">JQuanta Music</a>.<br> Made by <a href="https://x.com/markhm">Mark Hissink Muller</a> and <a href="https://claude.com/claude-code">Claude Code</a>, with <a href="https://www.jfree.org/jfreechart/">JFreeChart</a> by David Gilbert and contributors, <a href="https://djunits.org/manual/">DJUnits</a> by Alexander Verbraeck and colleagues, hurricanes from the <a href="https://www.nhc.noaa.gov/data/">National Hurricane Center</a>, pressure from the <a href="https://cds.climate.copernicus.eu">Copernicus Climate Change Service</a>, and climate data from <a href="https://essd.copernicus.org/articles/18/3889/2026/">Indicators of Global Climate Change</a>. <a href="https://github.com/jquanta/jquanta-climate#real-data">All data and their licenses</a>.<br> Free to use, change and share under the <a href="https://github.com/jquanta/jquanta-climate/blob/master/LICENSE">BSD 3-Clause license</a>.</footer>
+</body>
+</html>

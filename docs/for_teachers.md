@@ -1,0 +1,114 @@
+# For teachers: choose a climate exercise
+
+**Three exercises in which students answer a question about storms and the climate, with real data and a program of their own. This page helps you choose one, prepare it and discuss it.**
+
+**Read first:** [For teachers and parents](https://jquanta.dev/docs/for_teachers.html) has everything that is the same for every subject: how you can help, how to install it, and what the three levels mean.
+
+**On this page:** [Where to start](#where-to-start) · [What is different here](#what-is-different-here) · [What it builds on](#what-it-builds-on) · [What it covers](#what-it-covers) · [Choose an exercise](#choose-an-exercise) · [Do it for real](#do-it-for-real) · [Questions to discuss](#questions-to-discuss) · [Solutions and tests](#solutions-and-tests)
+
+## Where to start
+
+- **They are new to Java:** begin with [The race](https://jquanta.dev/physics/exercises/docs/level-1/1_the_race/the_race.html) in JQuanta Physics. That program is almost finished. After that, do Will this dike hold?: most methods are one line each.
+- **They know some Java:** choose what fits your lesson. Level 2 and 3 don't need level 1.
+
+**The maths:** level 1 needs a slope, chance, and counting zeros: 10, 100, 1,000. Level 2 needs averages, angles and a slope. Level 3 needs a fourth power, a logarithm, and a model that goes on in small steps. Java does the hard parts.
+
+## What is different here
+
+**You can't do the experiment.** Nobody can stop a hurricane, or make a second Earth without people. So climate scientists build a model, and compare it with what happened. In every exercise, students do the same, and they see where their model is wrong.
+
+**The data are real.** Students work with 946 storms, the highest seas of the Netherlands, and the temperature of the Earth since 1850. The data are in the download, and they don't change: everybody gets the same answers, also next year. [The table on GitHub](https://github.com/jquanta/jquanta-climate#real-data) shows who made them, and what you may do with them. After the first run, everything works offline.
+
+**Some of it is about disasters.** 1,836 people died in the Netherlands in 1953, and 1,392 in hurricane Katrina. If somebody in your class has lived through a flood or a storm, tell them before you start what it is about.
+
+**The climate is not a matter of opinion, but what to do about it is.** Why does the Earth get warmer? lets the numbers speak about who did it, and says how sure we are. What a country should do now is a question for a discussion, and the page keeps the two apart.
+
+## What it builds on
+
+Climate science isn't on its own. It takes ideas from several subjects and puts them to work on one planet, so it lies on top of them: see [the three tiers](https://jquanta.dev/docs/architecture.html#three-tiers). Students don't have to do those subjects first. Every exercise explains what it needs. But if an idea is new, this is where to practice it.
+
+| Subject | The ideas that you need | Where |
+|---|---|---|
+| [Physics](https://jquanta.dev/physics/) | Speed, pressure, force, heat that is radiated | All three exercises |
+| [Geography](https://jquanta.dev/geography/) | Latitude and longitude, distances on a round Earth, the coast | Will this dike hold?, Where is the hurricane headed next? |
+| [Maths](https://jquanta.dev/maths/) | Averages, chance, and lines that go on | Will this dike hold?, Where is the hurricane headed next? |
+| [Chemistry](https://jquanta.dev/chemistry/) | Burning coal, oil and gas gives CO₂ | Why does the Earth get warmer? |
+
+## What it covers
+
+The topics below come back in geography and physics. An exercise shows one part of a topic, and doesn't replace a chapter.
+
+| Topic | Exercises | In the library |
+|---|---|---|
+| Storms at sea, and dikes | [Will this dike hold?](../exercises/docs/level-1/1_will_this_dike_hold/will_this_dike_hold.md) | `StormSurge`, `Dike` |
+| How rare is rare: once in 100 years | [Will this dike hold?](../exercises/docs/level-1/1_will_this_dike_hold/will_this_dike_hold.md) | `StormSurge` |
+| Pressure, wind and the turning Earth | [Where is the hurricane headed next?](../exercises/docs/level-2/1_where_is_the_hurricane_headed/where_is_the_hurricane_headed.md) | `PressureField`, `Coriolis` |
+| Hurricanes, and how sure a forecast is | [Where is the hurricane headed next?](../exercises/docs/level-2/1_where_is_the_hurricane_headed/where_is_the_hurricane_headed.md) | `HurricaneTrack` |
+| Greenhouse gases and the energy of the Earth | [Why does the Earth get warmer?](../exercises/docs/level-3/1_why_does_the_earth_get_warmer/why_does_the_earth_get_warmer.md) | `ClimateBox`, `ClimateYear` |
+| A sea that rises | [Will this dike hold?](../exercises/docs/level-1/1_will_this_dike_hold/will_this_dike_hold.md) |  |
+| **Not yet** | Weather fronts, erosion, ice ages, currents in the ocean, droughts |  |
+
+**In other subjects:** [An Earth without air](https://jquanta.dev/physics/exercises/docs/level-3/5_an_earth_without_air/an_earth_without_air.html) and [The year without a summer](https://jquanta.dev/physics/exercises/docs/level-3/17_the_year_without_a_summer/the_year_without_a_summer.html) in physics, and [Which part of the Netherlands is below the storm?](https://jquanta.dev/geography/exercises/docs/level-2/3_below_the_storm/below_the_storm.html), [When does the rain from the Ardennes reach Maastricht?](https://jquanta.dev/geography/exercises/docs/level-3/2_rain_to_maastricht/rain_to_maastricht.html), and [Continents that fit](https://jquanta.dev/geography/exercises/docs/level-1/3_continents_that_fit/continents_that_fit.html), in geography.
+
+## Choose an exercise
+
+Short on time? After the step in the last column, students have the answer to the main question.
+
+### Level 1: from about 13 years old
+
+| Exercise | The Earth | Java | Stop after |
+|---|---|---|---|
+| [1. Will this dike hold?](../exercises/docs/level-1/1_will_this_dike_hold/will_this_dike_hold.md) | Storms at sea, waves, and a rising sea | Methods that use each other, a `while` loop, chance | Step 3 |
+
+### Level 2: from about 15 years old
+
+| Exercise | The Earth | Java | Stop after |
+|---|---|---|---|
+| [1. Where is the hurricane headed next?](../exercises/docs/level-2/1_where_is_the_hurricane_headed/where_is_the_hurricane_headed.md) | Pressure, wind, and what the turning Earth does | An `interface`, records, lists, a fair test | Step 5 |
+
+### Level 3: from about 17 years old
+
+| Exercise | The Earth | Java | Stop after |
+|---|---|---|---|
+| [1. Why does the Earth get warmer?](../exercises/docs/level-3/1_why_does_the_earth_get_warmer/why_does_the_earth_get_warmer.md) | The energy that comes in and goes out, seven causes, a slow sea | A simulation that remembers something, an `EnumSet` | Step 5 |
+
+**Do these first:** it helps to do
+
+- Will this dike hold? before Which part of the Netherlands is below the storm?, in JQuanta Geography. First the dike, and then the land behind it
+- An Earth without air, in JQuanta Physics, before Why does the Earth get warmer?, if you want to know how greenhouse gases work inside
+
+## Do it for real
+
+| Exercise | What you do | What you need |
+|---|---|---|
+| Will this dike hold? | Build two dikes of wet sand in a tray, a steep one and a flat one. Make waves with a ruler. On which one do they come higher? | A tray, sand, water, a ruler |
+| Where is the hurricane headed next? | Two students sit on a merry-go-round, and roll a ball to each other. It bends away! | A playground, a ball |
+| Why does the Earth get warmer? | Fill two glasses with water, a small and a large one, and put them in the Sun. Measure every ten minutes. The large one is the sea | Two glasses, a thermometer |
+
+**Take care:** push a merry-go-round slowly, and hold on with one hand.
+
+## Questions to discuss
+
+**Guess, and then be surprised**
+
+- **Will this dike hold?, step 4:** "once in 100 years" is more likely than not in one life. What would be better words for it?
+- **Where is the hurricane headed next?, step 3:** the wind doesn't blow from high to low pressure. Why does it feel wrong?
+- **Why does the Earth get warmer?, step 5:** smoke makes people ill, and it cools the Earth. What happens when the air gets clean?
+
+**Can you trust the numbers?**
+
+- **Will this dike hold?, step 1:** people have measured for less than 200 years. How can a table say something about 10,000 years?
+- **Where is the hurricane headed next?, step 4:** each forecast wins on one day. How can you use that to mislead people?
+- **Why does the Earth get warmer?, step 4:** the model gets a bit too warm. Is it wrong, or good enough?
+
+**What would you choose?**
+
+- **Will this dike hold?, step 5:** a higher dike costs money and houses. How safe is safe enough, and who pays?
+- **Where is the hurricane headed next?, step 6:** if you warn too often, people stay at home the next time. When do you tell a city to leave?
+- **Why does the Earth get warmer?, step 6:** who should begin: the countries that burned the most in the past, or the ones that burn the most now?
+
+## Solutions and tests
+
+The complete programs are on the branch `solutions`: [see the solutions](https://github.com/jquanta/jquanta-climate/tree/solutions/exercises/src/main/java/jquanta/climate/exercises), in a folder for each level, [see their tests](https://github.com/jquanta/jquanta-climate/tree/solutions/exercises/src/test/java/jquanta/climate/exercises), or [download everything](https://github.com/jquanta/jquanta-climate/archive/refs/heads/solutions.zip) to run them yourself.
+
+**Tests for students:** every exercise comes with tests for the methods that students fill in. They switch them on themselves.
