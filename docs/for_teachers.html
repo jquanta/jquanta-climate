@@ -96,7 +96,7 @@ code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
 <nav><a class="home" href="../index.html">← JQuanta Climate</a></nav>
 <h1 id="for-teachers-choose-a-climate-exercise">For teachers: choose a
 climate exercise</h1>
-<p><strong>Seven exercises in which students answer a question about
+<p><strong>Eight exercises in which students answer a question about
 storms and the climate, with real data and a program of their own. This
 page helps you choose one, prepare it and discuss it.</strong></p>
 <p><strong>Read first:</strong> <a href="https://jquanta.dev/docs/for_teachers.html">For teachers and
@@ -115,17 +115,19 @@ Level 2 and 3 don&#39;t need level 1.</li>
 </ul>
 <p><strong>The maths:</strong> level 1 needs a slope, chance, and
 counting zeros: 10, 100, 1,000. Level 2 needs averages, percentages,
-angles and a slope. Level 3 needs a fourth power, a logarithm, and a
-model that goes on in small steps. Java does the hard parts.</p>
+angles and a slope, and the exercise about the tide needs a sine and a
+cosine. Level 3 needs a fourth power, a logarithm, and a model that goes
+on in small steps. Java does the hard parts.</p>
 <h2 id="what-is-different-here">What is different here</h2>
 <p><strong>You can&#39;t do the experiment.</strong> Nobody can stop a
 hurricane, or make a second Earth without people. So climate scientists
 build a model, and compare it with what happened. In every exercise,
 students do the same, and they see where their model is wrong.</p>
 <p><strong>The data are real.</strong> Students work with 946 storms,
-the highest seas of the Netherlands, the rain of July 2021, and the
-temperature of the Earth since 1850. The data are in the download, and
-they don&#39;t change: everybody gets the same answers, also next year. <a href="https://github.com/jquanta/jquanta-climate#real-data">The table on
+the highest seas of the Netherlands, the tide at Vlissingen, the rain of
+July 2021, and the temperature of the Earth since 1850. The data are in
+the download, and they don&#39;t change: everybody gets the same answers,
+also next year. <a href="https://github.com/jquanta/jquanta-climate#real-data">The table on
 GitHub</a> shows who made them, and what you may do with them. After the
 first run, everything works offline, except the map behind the storm and
 the rain: that is OpenStreetMap. Without internet, it is missing, but
@@ -167,13 +169,14 @@ warm should the Earth be?</a> is a short start</td>
 rivers. <a href="https://jquanta.dev/geography/exercises/docs/level-1/4_how_much_water_is_a_shower/how_much_water_is_a_shower.html">How
 much water is a shower?</a> is a short start</td>
 <td>Will this dike hold?, Where is the hurricane headed next?, Which
-part of the Netherlands is below the storm?, When does the rain from the
-Ardennes reach Maastricht?</td>
+part of the Netherlands is below the storm?, When is it high tide
+tomorrow?, When does the rain from the Ardennes reach Maastricht?</td>
 </tr>
 <tr>
 <td><a href="https://jquanta.dev/maths/">Maths</a></td>
-<td>Averages, chance, and lines that go on</td>
-<td>Will this dike hold?, Where is the hurricane headed next?</td>
+<td>Averages, chance, lines that go on, and waves</td>
+<td>Will this dike hold?, Where is the hurricane headed next?, When is
+it high tide tomorrow?</td>
 </tr>
 <tr>
 <td><a href="https://jquanta.dev/chemistry/">Chemistry</a></td>
@@ -205,6 +208,18 @@ this dike hold?</a></td>
 <td><a href="../exercises/docs/level-1/1_will_this_dike_hold/will_this_dike_hold.html">Will
 this dike hold?</a></td>
 <td><code>StormSurge</code></td>
+</tr>
+<tr>
+<td>The tide, the Moon and the Sun</td>
+<td><a href="../exercises/docs/level-2/3_when_is_it_high_tide_tomorrow/when_is_it_high_tide_tomorrow.html">When
+is it high tide tomorrow?</a></td>
+<td><code>SeaLevel</code></td>
+</tr>
+<tr>
+<td>What a storm adds to the tide</td>
+<td><a href="../exercises/docs/level-2/3_when_is_it_high_tide_tomorrow/when_is_it_high_tide_tomorrow.html">When
+is it high tide tomorrow?</a></td>
+<td><code>SeaLevel</code></td>
 </tr>
 <tr>
 <td>Pressure, wind and the turning Earth</td>
@@ -314,6 +329,14 @@ Which part of the Netherlands is below the storm?</a></td>
 <td>A set, a queue, letting water run over a map</td>
 <td>Step 3</td>
 </tr>
+<tr>
+<td><a href="../exercises/docs/level-2/3_when_is_it_high_tide_tomorrow/when_is_it_high_tide_tomorrow.html">3.
+When is it high tide tomorrow?</a></td>
+<td>The tide, spring tide and neap tide, the surge of a storm</td>
+<td>Dates and times, finding a wave in real numbers, learning and
+testing</td>
+<td>Step 5</td>
+</tr>
 </tbody>
 </table>
 <h3 id="level-3-from-about-17-years-old">Level 3: from about 17 years
@@ -363,6 +386,8 @@ When does the rain from the Ardennes reach Maastricht?</a></td>
 <ul>
 <li>Will this dike hold? before Which part of the Netherlands is below
 the storm? First the dike, and then the land behind it</li>
+<li>Will this dike hold? before When is it high tide tomorrow? Then they
+know how rare the storm of 1953 is</li>
 <li><a href="https://jquanta.dev/physics/exercises/docs/level-1/17_how_warm_should_the_earth_be/how_warm_should_the_earth_be.html">How
 warm should the Earth be?</a>, in JQuanta Physics, before An Earth
 without air. It is the first step, for level 1</li>
@@ -401,6 +426,14 @@ It bends away!</td>
 <td>Make a landscape with a deep hole behind a wall. Fill the tray with
 water, slowly, and see when the hole gets wet</td>
 <td>A tray, clay, water</td>
+</tr>
+<tr>
+<td>When is it high tide tomorrow?</td>
+<td>Look up tomorrow&#39;s high tide for a harbor near you, and the one of
+the day after. How many minutes later is it? Then write down for a week
+at what time the Moon is in the south. It gets later by about as
+much</td>
+<td>The tide table of a harbor, a compass</td>
 </tr>
 <tr>
 <td>Why does the Earth get warmer?</td>
@@ -444,6 +477,9 @@ wrong?</li>
 <li><strong>Which part of the Netherlands is below the storm?, step
 2:</strong> why does one meter matter so much here, and hardly in a
 country with mountains?</li>
+<li><strong>When is it high tide tomorrow?, step 2:</strong> the numbers
+know that there is a Moon. What else could you find in a list of
+numbers, without looking for it?</li>
 <li><strong>Why does the Earth get warmer?, step 5:</strong> smoke makes
 people ill, and it cools the Earth. What happens when the air gets
 clean?</li>
@@ -463,6 +499,11 @@ forecast wins on one day. How can you use that to mislead people?</li>
 <li><strong>Which part of the Netherlands is below the storm?, step
 5:</strong> the real flood was about ten times smaller. Is our map
 wrong, or does it answer another question?</li>
+<li><strong>When is it high tide tomorrow?, step 1:</strong> four high
+tides were wrong, but no number was. When may you throw a number
+away?</li>
+<li><strong>When is it high tide tomorrow?, step 5:</strong> one day was
+right to the minute. Why does that prove so little?</li>
 <li><strong>Why does the Earth get warmer?, step 4:</strong> the model
 gets a bit too warm. Is it wrong, or good enough?</li>
 <li><strong>An Earth without air, step 4:</strong> we chose the number
@@ -478,6 +519,9 @@ like this good enough?</li>
 <ul>
 <li><strong>Will this dike hold?, step 5:</strong> a higher dike costs
 money and houses. How safe is safe enough, and who pays?</li>
+<li><strong>When is it high tide tomorrow?, step 6:</strong> a storm
+barrier also stops the ships. You are not sure that the sea gets too
+high. When do you close it?</li>
 <li><strong>Where is the hurricane headed next?, step 6:</strong> if you
 warn too often, people stay at home the next time. When do you tell a
 city to leave?</li>

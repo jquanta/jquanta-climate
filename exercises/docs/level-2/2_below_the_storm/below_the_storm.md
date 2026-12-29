@@ -286,4 +286,4 @@ Finished, or really stuck? There is a solution as well. Ask your parent or teach
 - **The 70 meters:** [U.S. Geological Survey](https://www.usgs.gov/faqs/how-would-sea-level-change-if-all-glaciers-melted).
 - **The Afsluitdijk:** [Afsluitdijk](https://en.wikipedia.org/wiki/Afsluitdijk) on Wikipedia.
 
-**Next:** [Why does the Earth get warmer?](../../level-3/1_why_does_the_earth_get_warmer/why_does_the_earth_get_warmer.md), about the weather of 270 years. It is the first exercise of level 3.
+**Next:** [When is it high tide tomorrow?](../3_when_is_it_high_tide_tomorrow/when_is_it_high_tide_tomorrow.md), about the Moon, the Sun, and a list of heights of the sea.
