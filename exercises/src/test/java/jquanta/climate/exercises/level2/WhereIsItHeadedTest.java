@@ -4,7 +4,6 @@ import jquanta.climate.exercises.level2.WhereIsItHeaded.Moment;
 import jquanta.climate.exercises.level2.WhereIsItHeaded.Movement;
 import jquanta.common.maps.GeoPlace;
 import org.djunits.quantity.*;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -13,13 +12,12 @@ import static jquanta.climate.exercises.level2.WhereIsItHeaded.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Checks your methods in WhereIsItHeaded. The tests are switched off: remove the line with @Disabled to switch one on.
+ * Checks your methods in WhereIsItHeaded.
  */
 public class WhereIsItHeadedTest {
 
     private static final Moment ON_FRIDAY = moment(KATRINA, FRIDAY);
 
-    @Disabled("Step 1: remove this line")
     @Test
     public void testStraightOn() {
         GeoPlace place = WhereIsItHeaded.straightOn(ON_FRIDAY);
@@ -30,7 +28,6 @@ public class WhereIsItHeadedTest {
         assertEquals(-85.18, place.longitude(), 0.01);
     }
 
-    @Disabled("Step 1: remove this line")
     @Test
     public void testMistake() {
         // On Saturday, it was at 24.5 degrees north. This forecast is one degree further north: 111 km
@@ -40,7 +37,6 @@ public class WhereIsItHeadedTest {
         assertEquals(111.2, mistake.getInUnit(Length.Unit.km), 0.1);
     }
 
-    @Disabled("Step 2: remove this line")
     @Test
     public void testLikeThis() {
         List<Moment> old = WhereIsItHeaded.likeThis(ON_FRIDAY);
@@ -55,7 +51,6 @@ public class WhereIsItHeadedTest {
         assertEquals(22, old.size());
     }
 
-    @Disabled("Step 2: remove this line")
     @Test
     public void testAsInHistory() {
         GeoPlace place = WhereIsItHeaded.asInHistory(ON_FRIDAY);
@@ -65,7 +60,6 @@ public class WhereIsItHeadedTest {
         assertEquals(-86.35, place.longitude(), 0.01);
     }
 
-    @Disabled("Step 3: remove this line")
     @Test
     public void testWind() {
         Movement wind = WhereIsItHeaded.wind(ON_FRIDAY);
@@ -76,7 +70,6 @@ public class WhereIsItHeadedTest {
         assertEquals(-67, wind.north().getInUnit(Length.Unit.km), 1);
     }
 
-    @Disabled("Step 3: remove this line")
     @Test
     public void testWithTheWind() {
         GeoPlace place = WhereIsItHeaded.withTheWind(ON_FRIDAY);
@@ -86,7 +79,6 @@ public class WhereIsItHeadedTest {
         assertEquals(-84.12, place.longitude(), 0.01);
     }
 
-    @Disabled("Step 5: remove this line")
     @Test
     public void testMiddle() {
         GeoPlace place = WhereIsItHeaded.middle(ON_FRIDAY);
@@ -96,7 +88,6 @@ public class WhereIsItHeadedTest {
         assertEquals(-85.22, place.longitude(), 0.02);
     }
 
-    @Disabled("Step 5: remove this line")
     @Test
     public void testAverageMistake() {
         Forecast exact = moment -> moment.tomorrow().place();
@@ -108,7 +99,6 @@ public class WhereIsItHeadedTest {
         assertEquals(111.2, WhereIsItHeaded.averageMistake(wrong, two).getInUnit(Length.Unit.km), 0.1);
     }
 
-    @Disabled("Step 6: remove this line")
     @Test
     public void testCone() {
         // Wrong by 1, 2 and 3 degrees: two out of three are within 2 degrees, or a bit more

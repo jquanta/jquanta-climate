@@ -18,12 +18,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Exercise: where will a hurricane be tomorrow?
- *
- * The assignment is in exercises/docs/level-2/1_where_is_the_hurricane_headed. Every method below
- * that says TODO is yours to finish.
- */
+/** Solution of the exercise in exercises/docs/level-2/1_where_is_the_hurricane_headed/where_is_the_hurricane_headed.md. */
 public class WhereIsItHeaded {
 
     /** All storms of the Atlantic Ocean since 1950. */
@@ -107,27 +102,81 @@ public class WhereIsItHeaded {
     }
 
     public static void main(String[] args) {
-        // Your program starts here
+        // Step 1
+        Moment friday = moment(KATRINA, FRIDAY);
+        System.out.println(STORMS.size() + " storms. Friday: " + friday.now());
+        System.out.printf("In 12 hours: %.0f km, so %.0f km an hour%n", km(friday.last12Hours().length()),
+                km(friday.last12Hours().length()) / 12);
+        report(friday);
+
+        // Step 2
+        System.out.println("In history: " + likeThis(friday).size() + " moments");
+        // Step 3
+        PressureField field = field(friday);
+        for (double course : new double[] {0, 90, 180, 270}) {
+            System.out.printf("%.0f degrees: %.0f m%n", course, field.heightAt(around(friday, course)).si);
+        }
+        Movement wind = wind(friday);
+        System.out.printf("Wind: %.1f m/s to the north, %.1f m/s to the east%n", wind.north().si / DAY.si, wind.east().si / DAY.si);
+        map(friday).show();
+
+        // Step 4
+        for (int days = 0; days <= 3; days++) {
+            report(moment(KATRINA, FRIDAY.plusDays(days)));
+        }
+
+        // Step 5
+        List<Moment> all = moments();
+        System.out.println(all.size() + " moments");
+        for (Map.Entry<String, Forecast> entry : FORECASTS.entrySet()) {
+            System.out.printf("%s: on average %.0f km wrong%n", entry.getKey(), km(averageMistake(entry.getValue(), all)));
+        }
+        for (String name : List.of("Katrina", "Wilma", "Sandy", "Joaquin", "Harvey", "Irma", "Florence")) {
+            List<Moment> own = all.stream().filter(moment -> moment.storm().name().equals(name)).toList();
+            System.out.print(name + " (" + own.size() + ")");
+            FORECASTS.values().forEach(forecast -> System.out.printf(", %.0f", km(averageMistake(forecast, own))));
+            System.out.println();
+        }
+
+        // Step 6
+        Length cone = cone(WhereIsItHeaded::middle, all);
+        System.out.printf("Two out of three are within %.0f km%n", km(cone));
     }
 
     /** Step 1: it goes on in the same direction, with the same speed. */
     static GeoPlace straightOn(Moment moment) {
-        return null; // TODO
+        return moment.last12Hours().times(2).from(moment.now().place());
     }
 
     /** Step 1: how far the forecast is from the real place. */
     static Length mistake(Forecast forecast, Moment moment) {
-        return null; // TODO
+        return forecast.tomorrow(moment).distanceTo(moment.tomorrow().place());
     }
 
     /** Step 2: all older moments of storms that were close to here, and went in about the same direction. */
     static List<Moment> likeThis(Moment moment) {
-        return null; // TODO
+        List<Moment> found = new ArrayList<>();
+        for (Moment old : HISTORY) {
+            if (old.storm().year() < moment.storm().year()
+                    && old.now().place().distanceTo(moment.now().place()).lt(NEAR_IN_HISTORY)
+                    && old.last12Hours().angleTo(moment.last12Hours()) < 45) {
+                found.add(old);
+            }
+        }
+        return found;
     }
 
     /** Step 2: it does what those storms did on average. */
     static GeoPlace asInHistory(Moment moment) {
-        return null; // TODO
+        List<Moment> old = likeThis(moment);
+        if (old.size() < 5) {
+            return straightOn(moment);
+        }
+        Movement total = new Movement(Length.ZERO, Length.ZERO);
+        for (Moment one : old) {
+            total = total.plus(one.nextDay());
+        }
+        return total.times(1.0 / old.size()).from(moment.now().place());
     }
 
     /** Step 3: the place at this distance from the storm, on this compass course. Ready for you. */
@@ -137,27 +186,48 @@ public class WhereIsItHeaded {
 
     /** Step 3: how far the air goes in a day, from the slope of the pressure around the storm. */
     static Movement wind(Moment moment) {
-        return null; // TODO
+        PressureField field = field(moment);
+        double toNorth = field.heightAt(around(moment, 0)).si - field.heightAt(around(moment, 180)).si;
+        double toEast = field.heightAt(around(moment, 90)).si - field.heightAt(around(moment, 270)).si;
+        double turning = Coriolis.parameter(moment.now().place().latitude());
+        Speed north = new Speed(GRAVITY / turning * toEast / (2 * FAR.si), Speed.Unit.m_s);
+        Speed east = new Speed(-GRAVITY / turning * toNorth / (2 * FAR.si), Speed.Unit.m_s);
+        return new Movement(north.multiply(DAY), east.multiply(DAY));
     }
 
     /** Step 3: the air carries the storm along. */
     static GeoPlace withTheWind(Moment moment) {
-        return null; // TODO
+        return wind(moment).from(moment.now().place());
     }
 
     /** Step 5: the middle of the three forecasts. */
     static GeoPlace middle(Moment moment) {
-        return null; // TODO
+        GeoPlace now = moment.now().place();
+        Movement total = Movement.between(now, straightOn(moment)).plus(Movement.between(now, asInHistory(moment)))
+                .plus(Movement.between(now, withTheWind(moment)));
+        return total.times(1.0 / 3).from(now);
     }
 
     /** Step 5: the average mistake of this forecast. */
     static Length averageMistake(Forecast forecast, List<Moment> moments) {
-        return null; // TODO
+        Length total = Length.ZERO;
+        for (Moment moment : moments) {
+            total = total.add(mistake(forecast, moment));
+        }
+        return total.divideBy(moments.size());
     }
 
     /** Step 6: two out of three mistakes are smaller than this. */
     static Length cone(Forecast forecast, List<Moment> moments) {
-        return null; // TODO
+        List<Length> mistakes = new ArrayList<>(moments.stream().map(moment -> mistake(forecast, moment)).toList());
+        mistakes.sort(Comparator.naturalOrder());
+        return mistakes.get(mistakes.size() * 2 / 3);
+    }
+
+    static void report(Moment moment) {
+        System.out.print(moment.now().time());
+        FORECASTS.forEach((name, forecast) -> System.out.printf(", %s: %.0f km", name, km(mistake(forecast, moment))));
+        System.out.println();
     }
 
     /** Every moment of all storms at which it was a tropical storm or a hurricane. Ready for you. */

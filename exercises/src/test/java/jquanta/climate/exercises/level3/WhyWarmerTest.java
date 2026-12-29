@@ -3,7 +3,6 @@ package jquanta.climate.exercises.level3;
 import jquanta.climate.balance.ClimateBox;
 import jquanta.climate.balance.ClimateYear.Cause;
 import org.djunits.quantity.*;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.util.Collections;
@@ -14,18 +13,16 @@ import static jquanta.climate.exercises.level3.WhyWarmer.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Checks your methods in WhyWarmer. The tests are switched off: remove the line with @Disabled to switch one on.
+ * Checks your methods in WhyWarmer.
  */
 public class WhyWarmerTest {
 
-    @Disabled("Step 1: remove this line")
     @Test
     public void testRadiates() {
         assertEquals(315.7, WhyWarmer.radiates(new Temperature(0, Temperature.Unit.degC)), 0.1, "Did you use kelvin?");
         assertEquals(1099.7, WhyWarmer.radiates(new Temperature(100, Temperature.Unit.degC)), 0.5);
     }
 
-    @Disabled("Step 1: remove this line")
     @Test
     public void testBalance() {
         Temperature temperature = WhyWarmer.balance(315.7);
@@ -34,14 +31,12 @@ public class WhyWarmerTest {
         assertEquals(0, celsius(temperature), 0.1);
     }
 
-    @Disabled("Step 2: remove this line")
     @Test
     public void testCo2() {
         assertEquals(0, WhyWarmer.co2(YEARS.getFirst().co2()), 1e-9);
         assertEquals(3.708, WhyWarmer.co2(2 * YEARS.getFirst().co2()), 1e-3);
     }
 
-    @Disabled("Step 3: remove this line")
     @Test
     public void testExtra() {
         assertEquals(2.371, WhyWarmer.extra(YEARS.getLast(), EnumSet.of(Cause.CO2)), 1e-9);
@@ -49,7 +44,6 @@ public class WhyWarmerTest {
         assertEquals(0, WhyWarmer.extra(YEARS.getLast(), EnumSet.noneOf(Cause.class)), 1e-9);
     }
 
-    @Disabled("Step 4: remove this line")
     @Test
     public void testSimulate() {
         // Always 2 watts, for 200 years
@@ -63,7 +57,6 @@ public class WhyWarmerTest {
         assertEquals(second - first, degrees.get(1) - degrees.get(0), 1e-9, "Does your Earth remember the year before?");
     }
 
-    @Disabled("Step 4: remove this line")
     @Test
     public void testWarming() {
         List<Double> nothing = WhyWarmer.warming(EnumSet.noneOf(Cause.class));
@@ -74,7 +67,6 @@ public class WhyWarmerTest {
         assertTrue(WhyWarmer.warming(EnumSet.of(Cause.CO2)).getLast() > 1);
     }
 
-    @Disabled("Step 6: remove this line")
     @Test
     public void testFuture() {
         List<Double> same = WhyWarmer.future(3, 3);
