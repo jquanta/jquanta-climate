@@ -41,7 +41,7 @@ Kelvin is Celsius plus 273.15. The method `celsius(temperature)` gives you the n
 
 </details>
 
-So greenhouse gases are not bad. Without them, there would be nobody here to ask questions. The question is what happens if you add more. For what they do to one planet, step by step, see [An Earth without air](https://jquanta.dev/physics/exercises/docs/level-3/5_an_earth_without_air/an_earth_without_air.html).
+So greenhouse gases are not bad. Without them, there would be nobody here to ask questions. The question is what happens if you add more. For what they do to one planet, step by step, see [An Earth without air](../2_an_earth_without_air/an_earth_without_air.md).
 
 **Check yourself.** There are tests for your methods in `exercises/src/test/java/jquanta/climate/exercises/level3/WhyWarmerTest.java`. Remove the line with `@Disabled` above a test to switch it on.
 
@@ -212,7 +212,7 @@ What to do about it is not a question for a program. Who should begin: the count
 
 ## Extra challenges
 
-- **The year without a summer.** In 1815, the volcano Tambora exploded. How cold does your Earth get in the years after it? Then read [The year without a summer](https://jquanta.dev/physics/exercises/docs/level-3/17_the_year_without_a_summer/the_year_without_a_summer.html).
+- **The year without a summer.** In 1815, the volcano Tambora exploded. How cold does your Earth get in the years after it? Then read [The year without a summer](../3_the_year_without_a_summer/the_year_without_a_summer.md).
 - **Clean air.** Suppose that all smoke is gone from 2026 on, and the rest stays the same. How warm is it in 2050?
 - **Another Earth.** The third number of a `ClimateBox` says how many watts the Earth loses for every degree. Nobody knows it exactly: 0.93 and 1.48 are also possible. How much warming do people cause with these?
 
@@ -235,4 +235,4 @@ Finished, or really stuck? There is a solution as well. Ask your parent or teach
 - **3 degrees when CO₂ doubles:** the [headline statements of the IPCC](https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Headline_Statements.pdf), 2021.
 - **Well below 2 degrees:** the [Paris Agreement](https://unfccc.int/process-and-meetings/the-paris-agreement).
 
-**Next:** do you want to do something about it? In [JQuanta Energy](https://jquanta.dev/energy/), you find out what a heat pump, a wind farm and a battery can do.
+**Next:** [An Earth without air](../2_an_earth_without_air/an_earth_without_air.md), about how greenhouse gases work, and an Earth that can freeze. Or do you want to do something about the warming? In [JQuanta Energy](https://jquanta.dev/energy/), you find out what a heat pump, a wind farm and a battery can do.

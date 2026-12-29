@@ -1,9 +1,13 @@
 package jquanta.climate;
 
+import jquanta.common.maps.GeoPlace;
+import jquanta.common.maps.GeoPolygon;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -37,8 +41,40 @@ public final class Resources {
         return lines(file).stream().map(line -> line.split(",\\s*")).toList();
     }
 
+    /// The parts of every line, with commas between them, if every line should have the same number of parts.
+    ///
+    /// @param size how many parts every line should have
+    /// @throws IllegalArgumentException if the file doesn't exist, or if a line has another number of parts
+    public static List<String[]> parts(String file, int size) {
+        List<String[]> lines = parts(file);
+        for (String[] parts : lines) {
+            if (parts.length != size) {
+                throw new IllegalArgumentException("Not " + size + " parts in " + file + ": " + String.join(", ", parts));
+            }
+        }
+        return lines;
+    }
+
     /// The numbers in a line, from this part on.
     public static double[] numbers(String[] parts, int from) {
         return Arrays.stream(parts, from, parts.length).mapToDouble(Double::parseDouble).toArray();
+    }
+
+    /// The outline in a few lines of a file, in the way of [GeoPolygon#fromResource]: after "part", a new piece of land starts, and
+    /// after "hole" a hole in it. Every other line is a place, with its latitude and its longitude.
+    public static GeoPolygon outline(List<String> lines) {
+        List<GeoPolygon.Ring> rings = new ArrayList<>();
+        int start = 0;
+        for (int i = 1; i <= lines.size(); i++) {
+            if (i == lines.size() || lines.get(i).equals("part") || lines.get(i).equals("hole")) {
+                List<GeoPlace> places = lines.subList(start + 1, i).stream().map(line -> {
+                    String[] parts = line.split(",");
+                    return new GeoPlace(Double.parseDouble(parts[0]), Double.parseDouble(parts[1]));
+                }).toList();
+                rings.add(new GeoPolygon.Ring(places, lines.get(start).equals("hole")));
+                start = i;
+            }
+        }
+        return new GeoPolygon(rings);
     }
 }

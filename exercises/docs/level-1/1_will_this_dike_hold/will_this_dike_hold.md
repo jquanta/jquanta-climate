@@ -213,7 +213,7 @@ In that night of 1953, the sea at Vlissingen came to 4.55 meters. With our rule,
 
 After that, the country chose a number for every dike: how rare must a storm be, before it may go wrong? A higher dike costs more, and needs more space. Sometimes, houses have to go. So the question isn't only "will it hold?", but also: how safe is safe enough, and who pays?
 
-What happens if there are no dikes at all? You find out in [Which part of the Netherlands is below the storm?](https://jquanta.dev/geography/exercises/docs/level-2/3_below_the_storm/below_the_storm.html), with a map of the whole country.
+What happens if there are no dikes at all? You find out in [Which part of the Netherlands is below the storm?](../../level-2/2_below_the_storm/below_the_storm.md), with a map of the whole country.
 
 ## How sure is this?
 
