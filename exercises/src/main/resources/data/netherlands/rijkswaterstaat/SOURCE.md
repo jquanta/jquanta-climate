@@ -18,7 +18,7 @@
 - **License:** public domain, see [LICENSE.md](LICENSE.md)
 - **How to thank them:** "Source: Rijkswaterstaat."
 - **From:** the [web service of Rijkswaterstaat](https://rijkswaterstaatdata.nl/waterdata/), the place `vlissingen`, downloaded on 29 December 2026
-- **What we changed:** the program [tides.py](../../../../../../../tools/tides.py) puts the measured height and the tide of the same moment on one line. All times are winter time in the Netherlands. We didn't change or leave out any height. A high tide of 2026 is a moment when the calculated tide is higher than in the three hours before and after it. If it stays at the top for a while, it is the first moment.
+- **What we changed:** the program [tides.py](../../../../../../../tools/tides.py) puts the measured height and the tide of the same moment on one line, and the first line has the names of the columns with their units. All times are winter time in the Netherlands. We didn't change or leave out any height. A high tide of 2026 is a moment when the calculated tide is higher than in the three hours before and after it. If it stays at the top for a while, it is the first moment.
 - **Good to know:**
   - Rijkswaterstaat has checked the measured heights of December 2023. It has not checked the hourly heights of 1953. 96 of those hours are also in a list for every three hours that has been checked: they are all the same.
   - The heights of 1953 were measured 40 minutes after every hour. The highest one is 453 centimeters. The official top of that night is 455, because the sea was at its highest between two measurements.

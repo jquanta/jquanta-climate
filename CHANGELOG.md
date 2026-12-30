@@ -30,7 +30,7 @@ The first version, with a dike, real hurricanes, the tide, two floods, and the c
 
 - `HurricaneTrack` is the road of a storm, and `PressureField` the pressure high in the air around it. `Coriolis` tells what the turning Earth does to the wind.
 - `StormSurge` tells how high the sea comes, and how rare that is. `Dike` knows how hard the sea pushes against it.
-- `SeaLevel` is the height of the sea at one moment, measured and with only the tide: read a whole list of them from a file.
+- `SeaLevel` is the height of the sea at one moment, measured and with only the tide: read a whole list of them from a file. The header of the file tells the unit, such as `measured (cm)`.
 - `ClimateYear` has seven causes that warm or cool the Earth in one year, and the measured temperature. `ClimateBox` is a small Earth of two boxes of water, that slowly gets warmer.
 - `ElevationGrid` is a country in squares, with the height of the land and the people who live there: ask for the neighbors of a square, and let the water run from the open sea.
 - `Watershed` is the land around a river, with the rain of every hour: read it from two files, let the storm come later, or stop the rain at the hour until which you know it.

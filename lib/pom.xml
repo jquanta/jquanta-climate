@@ -19,6 +19,10 @@
             <artifactId>djunits</artifactId>
         </dependency>
         <dependency>
+            <groupId>dev.jquanta</groupId>
+            <artifactId>jquanta-units</artifactId>
+        </dependency>
+        <dependency>
             <!-- Only its classes without a window, such as GeoPlace. OnlyCalculationsTest checks that -->
             <groupId>dev.jquanta</groupId>
             <artifactId>jquanta-common</artifactId>

@@ -47,6 +47,7 @@ public class CoastTest {
         assertEquals(-0.87, levels.get(1).measured().si(), 1e-9);
         assertEquals(-0.99, levels.get(1).tide().si(), 1e-9);
         assertThrows(IllegalArgumentException.class, () -> SeaLevel.fromResource("/coast/no_tide.csv"));
+        assertThrows(IllegalArgumentException.class, () -> SeaLevel.fromResource("/coast/no_unit.csv"));
         assertThrows(IllegalArgumentException.class, () -> SeaLevel.fromResource("/coast/no_file.csv"));
     }
 
