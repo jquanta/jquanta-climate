@@ -19,10 +19,11 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 public class OnlyCalculationsTest {
 
-    private static final Set<String> ALLOWED = Set.of("jquanta.common.Rounded", "jquanta.common.maps.Coordinates",
-            "jquanta.common.maps.DutchGrid", "jquanta.common.maps.GeoBounds", "jquanta.common.maps.GeoCorridor",
-            "jquanta.common.maps.GeoGrid", "jquanta.common.maps.GeoPlace", "jquanta.common.maps.GeoPolygon",
-            "jquanta.common.maps.GreatCircle", "jquanta.common.maps.MapProjection", "jquanta.common.maps.RhumbLine");
+    private static final Set<String> ALLOWED = Set.of("jquanta.units.Column", "jquanta.common.Rounded",
+            "jquanta.common.maps.Coordinates", "jquanta.common.maps.DutchGrid", "jquanta.common.maps.GeoBounds",
+            "jquanta.common.maps.GeoCorridor", "jquanta.common.maps.GeoGrid", "jquanta.common.maps.GeoPlace",
+            "jquanta.common.maps.GeoPolygon", "jquanta.common.maps.GreatCircle", "jquanta.common.maps.MapProjection",
+            "jquanta.common.maps.RhumbLine");
     /** Also without an import, such as java.awt.Color in the middle of a line. Comments don't count. */
     private static final Pattern NAME = Pattern.compile("\\b(?:jquanta\\.common|java\\.awt|javax\\.swing|jquanta)\\.[\\w.*]+");
 

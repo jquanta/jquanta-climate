@@ -56,7 +56,8 @@ def write(name, title, times, measured, tide):
     lines = [f"# The sea at Vlissingen, {title}, by Rijkswaterstaat: see SOURCE.md.",
              "# On every line: the time in winter in the Netherlands, how high the sea was, "
              "and how high the tide alone would make it.",
-             "# Both are in centimeters above NAP: about the average height of the sea."]
+             "# Both are above NAP: about the average height of the sea.",
+             "time, measured (cm), tide (cm)"]
     lines += [f"{time:%Y-%m-%dT%H:%M}, {measured[time]}, {tide[time]}" for time in times]
     file = DATA / name
     file.write_text("\n".join(lines) + "\n", encoding="utf-8")
