@@ -13,7 +13,7 @@ How large is the part of the country that needs dikes? You can calculate it, bec
 - **Level:** 2, from about 15 years old
 - **The Earth:** the height of the land, the height of the sea, and why a low place isn't always a wet place
 - **Java:** a set, a queue, and an algorithm that also fills an area in a drawing program
-- **You get:** the whole country in 139,000 squares, with the height and the people of every square
+- **You get:** the whole country in 139,000 squares, with [the height](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/netherlands/ahn/heights.txt) and [the people](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/netherlands/cbs/people.txt) of every square
 
 It helps to do [Will this dike hold?](../../level-1/1_will_this_dike_hold/will_this_dike_hold.md) first. There, you find out how high the sea can come, and what a dike does about it.
 

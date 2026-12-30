@@ -180,8 +180,8 @@ than the rain, and what helps against it: a warning, or room for the
 river</li>
 <li><strong>Java:</strong> lists of numbers, a model with a bucket, and
 finding the best value for a number that you don&#39;t know</li>
-<li><strong>You get:</strong> the real rain of 168 rain gauges, hour by
-hour, and the real river</li>
+<li><strong>You get:</strong> <a href="https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/belgium/rmi/meuse_rain_july_2021.csv">the
+real rain</a> of 168 rain gauges, hour by hour, and the real river</li>
 </ul>
 <p>It helps to do <a href="https://jquanta.dev/geography/exercises/docs/level-1/4_how_much_water_is_a_shower/how_much_water_is_a_shower.html">How
 much water is a shower?</a> first, in JQuanta Geography. There, you turn
@@ -211,8 +211,9 @@ flood</h2>
 <code>exercises/src/main/java/jquanta/climate/exercises/level3/RainToMaastricht.java</code>
 and run it. You see six basins, with their rain, and the hours that
 their water needs to Maastricht.</p>
-<p>A <code>Watershed</code> is a basin with its rain. The hours count
-from 13 July 2021 at 0:00, so hour 24 is the start of 14 July:</p>
+<p>A <a href="https://github.com/jquanta/jquanta-climate/blob/master/lib/src/main/java/jquanta/climate/water/Watershed.java"><code>Watershed</code></a>
+is a basin with its rain. The hours count from 13 July 2021 at 0:00, so
+hour 24 is the start of 14 July:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span>Watershed basin <span class="op">:</span> BASINS<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>basin<span class="op">.</span><span class="fu">name</span><span class="op">()</span> <span class="op">+</span> <span class="st">&quot;, &quot;</span> <span class="op">+</span> basin<span class="op">.</span><span class="fu">area</span><span class="op">()</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>            <span class="op">+</span> <span class="st">&quot;: &quot;</span> <span class="op">+</span> basin<span class="op">.</span><span class="fu">totalRain</span><span class="op">().</span><span class="fu">getInUnit</span><span class="op">(</span>Length<span class="op">.</span><span class="fu">Unit</span><span class="op">.</span><span class="fu">mm</span><span class="op">)</span></span>
@@ -224,9 +225,9 @@ with the most.</li>
 <li>Finish the method <code>rain</code>: the average rain in every hour.
 A large basin catches more water than a small one, so it has to count
 more.</li>
-<li>When did it rain the hardest? When was the river the highest?
-<code>MEASURED</code> has the real river, and <code>clock(hour)</code>
-makes a date and a time of an hour.</li>
+<li>When did it rain the hardest? When was the river the highest? <a href="https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/netherlands/rijkswaterstaat/meuse_maastricht_july_2021.csv"><code>MEASURED</code></a>
+has the real river, and <code>clock(hour)</code> makes a date and a time
+of an hour.</li>
 <li>Look at the chart with <code>rainAndRiver().show()</code>. How many
 tops does the rain have, and how many does the river have?</li>
 </ol>
@@ -273,9 +274,9 @@ seconds.</li>
 <li>Finish the method <code>cubicKilometersOfRain</code>. An
 <code>Area</code> times a <code>Length</code> is a
 <code>Volume</code>.</li>
-<li>A part of the water in Maastricht comes from France.
-<code>FRANCE</code> has it for every hour, and we don&#39;t have the rain
-there. Take it off, and finish the method <code>partInRiver</code>.</li>
+<li>A part of the water in Maastricht comes from France. <a href="https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/france/hubeau/meuse_chooz_july_2021.csv"><code>FRANCE</code></a>
+has it for every hour, and we don&#39;t have the rain there. Take it off,
+and finish the method <code>partInRiver</code>.</li>
 </ol>
 <details>
 <summary>Hint: the rain</summary>

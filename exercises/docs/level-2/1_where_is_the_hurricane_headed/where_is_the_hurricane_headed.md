@@ -11,7 +11,7 @@ You get what the forecasters had: the road until now, the storms of the past, an
 - **Level:** 2, from about 15 years old
 - **Weather:** pressure, wind, and why the turning Earth bends it
 - **Java:** an `interface` for a forecast, records, lists, and testing which idea is the best
-- **You get:** all 946 storms on the Atlantic Ocean since 1950, and the pressure around 15 hurricanes
+- **You get:** [all 946 storms](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/atlantic/hurdat2/hurricanes.csv) on the Atlantic Ocean since 1950, and [the pressure around 15 hurricanes](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/atlantic/era5/heights.csv)
 
 Guess first: how many kilometers wrong is your forecast for tomorrow, on average? 20, 200 or 1,000?
 

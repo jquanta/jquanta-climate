@@ -11,7 +11,7 @@ Four hours later, the river reached its top: 3,310 cubic meters of water per sec
 - **Level:** 3, from about 17 years old
 - **The Earth:** river basins, why a flood comes later than the rain, and what helps against it: a warning, or room for the river
 - **Java:** lists of numbers, a model with a bucket, and finding the best value for a number that you don't know
-- **You get:** the real rain of 168 rain gauges, hour by hour, and the real river
+- **You get:** [the real rain](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/belgium/rmi/meuse_rain_july_2021.csv) of 168 rain gauges, hour by hour, and the real river
 
 It helps to do [How much water is a shower?](https://jquanta.dev/geography/exercises/docs/level-1/4_how_much_water_is_a_shower/how_much_water_is_a_shower.html) first, in JQuanta Geography. There, you turn millimeters of rain into water that you can imagine.
 
@@ -29,7 +29,7 @@ After that, the water still has to travel to Maastricht. From Liège, that takes
 
 Open `exercises/src/main/java/jquanta/climate/exercises/level3/RainToMaastricht.java` and run it. You see six basins, with their rain, and the hours that their water needs to Maastricht.
 
-A `Watershed` is a basin with its rain. The hours count from 13 July 2021 at 0:00, so hour 24 is the start of 14 July:
+A [`Watershed`](https://github.com/jquanta/jquanta-climate/blob/master/lib/src/main/java/jquanta/climate/water/Watershed.java) is a basin with its rain. The hours count from 13 July 2021 at 0:00, so hour 24 is the start of 14 July:
 
 ```java
 for (Watershed basin : BASINS) {
@@ -41,7 +41,7 @@ for (Watershed basin : BASINS) {
 
 1. Finish the method `top`. It gives the number of the hour with the most.
 2. Finish the method `rain`: the average rain in every hour. A large basin catches more water than a small one, so it has to count more.
-3. When did it rain the hardest? When was the river the highest? `MEASURED` has the real river, and `clock(hour)` makes a date and a time of an hour.
+3. When did it rain the hardest? When was the river the highest? [`MEASURED`](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/netherlands/rijkswaterstaat/meuse_maastricht_july_2021.csv) has the real river, and `clock(hour)` makes a date and a time of an hour.
 4. Look at the chart with `rainAndRiver().show()`. How many tops does the rain have, and how many does the river have?
 
 <details>
@@ -84,7 +84,7 @@ Did all that rain come by in Maastricht? Count it.
 
 1. Finish the method `cubicKilometers`. `flow` has the cubic meters per second for every hour, and an hour has 3,600 seconds.
 2. Finish the method `cubicKilometersOfRain`. An `Area` times a `Length` is a `Volume`.
-3. A part of the water in Maastricht comes from France. `FRANCE` has it for every hour, and we don't have the rain there. Take it off, and finish the method `partInRiver`.
+3. A part of the water in Maastricht comes from France. [`FRANCE`](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/france/hubeau/meuse_chooz_july_2021.csv) has it for every hour, and we don't have the rain there. Take it off, and finish the method `partInRiver`.
 
 <details>
 <summary>Hint: the rain</summary>
