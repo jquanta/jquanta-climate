@@ -186,10 +186,6 @@ real rain</a> of 168 rain gauges, hour by hour, and the real river</li>
 <p>It helps to do <a href="https://jquanta.dev/geography/exercises/docs/level-1/4_how_much_water_is_a_shower/how_much_water_is_a_shower.html">How
 much water is a shower?</a> first, in JQuanta Geography. There, you turn
 millimeters of rain into water that you can imagine.</p>
-<p>Guess first: the last very heavy shower fell on 14 July, at ten in
-the evening. When was the river in Maastricht at its highest? And what
-if the rain had fallen 18 hours later in the east than in the west: is
-that better for Maastricht, or worse?</p>
 <h2 id="the-land-a-bucket-with-a-hole">The land: a bucket with a
 hole</h2>
 <p>All rain that falls around a river, and doesn&#39;t stay behind on the
@@ -205,6 +201,11 @@ out.</p>
 <p>After that, the water still has to travel to Maastricht. From Liège,
 that takes about 6 hours. From Namur, where the Sambre joins the Meuse,
 it takes about 12, and from the French border about 16.</p>
+<p><strong>Guess first:</strong> the rain in the east, near Liège, has
+the shortest way to Maastricht. Suppose that it had fallen 18 hours
+later, and everything else was the same. What would the top of the river
+be in Maastricht: <strong>lower</strong>, <strong>just as high</strong>
+or <strong>higher</strong>?</p>
 <h2 id="step-1-two-showers-one-flood">Step 1: two showers, one
 flood</h2>
 <p>Open
@@ -447,7 +448,7 @@ comes together</h2>
 Liège. The water from the west and the south needs longer. So if it
 rains everywhere at once, the east comes by first. That&#39;s lucky, because
 then the tops don&#39;t come on top of each other.</p>
-<p>What if they do?</p>
+<p>What if they do? Look at your guess again.</p>
 <ol type="1">
 <li>Finish the method <code>eastLater</code>. The rivers in
 <code>EAST</code> get the same rain, but a number of hours later.
@@ -499,10 +500,10 @@ then the tops don&#39;t come on top of each other.</p>
 </tr>
 </tbody>
 </table>
-<p>With exactly as much rain, the top is <strong>9%</strong> higher. In
-your model of July 2021, the water from the east has its top on 15 July
-at 7:00, and all other water together on 16 July at 3:00. That is 20
-hours later. If the storm waits in the east for about as long, they
+<p>With exactly as much rain, the top is <strong>higher</strong>: by 9%.
+In your model of July 2021, the water from the east has its top on 15
+July at 7:00, and all other water together on 16 July at 3:00. That is
+20 hours later. If the storm waits in the east for about as long, they
 arrive together.</p>
 <p>In this part of the world, most storms move from the west to the
 east. Here, that&#39;s the same way as the water goes.</p>
@@ -698,14 +699,10 @@ m³/s. We use the numbers that Rijkswaterstaat checked and published. The
 highest one, 3,310, is from ten minutes. As the average of an hour, it
 is 3,306.</li>
 </ul></li>
-<li><strong>We checked it:</strong> the total is right, but the parts
-aren&#39;t. Our Sambre brings 604 m³/s at the top, and in reality it was
-about 325. Our Vesdre gets no higher than 332 m³/s, and experts think
-that it was about 520. So the east brought more than in our model, and
-the west less, and these mistakes hide each other. You may use this
-model for Maastricht, but never for a village along the Vesdre. And step
-5 shows how tops add up, not exactly what would have happened.</li>
-<li><strong>Left out:</strong>
+<li><strong>Made to fit:</strong> the hole of 0.03. You chose it because
+it gives the right top.</li>
+</ul>
+<p><strong>Left out:</strong></p>
 <ul>
 <li><strong>Dry ground at the start, and wet ground later.</strong>
 That&#39;s why our river rises too early.</li>
@@ -713,23 +710,87 @@ That&#39;s why our river rises too early.</li>
 at another moment.</li>
 <li><strong>A river that leaves its bed.</strong> Water on the fields
 moves slower than water in the river.</li>
-</ul></li>
 </ul>
+<p>We checked it: the total is right, but the parts aren&#39;t. Our Sambre
+brings 604 m³/s at the top, and in reality it was about 325. Our Vesdre
+gets no higher than 332 m³/s, and experts think that it was about 520.
+So the east brought more than in our model, and the west less, and these
+mistakes hide each other.</p>
+<p>You may use this model for Maastricht, but never for a village along
+the Vesdre. And step 5 shows how tops add up, not exactly what would
+have happened.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
-<ul>
-<li><strong>Forest or street.</strong> With more forest and wet land,
-the hole in the bucket gets smaller. With more streets and roofs, it
-gets larger. What happens to the top with 0.02, and with 0.05?</li>
-<li><strong>Who makes the flood?</strong> How much does each basin bring
-to the top in Maastricht? Which one surprises you?</li>
-<li><strong>A warmer Earth.</strong> What if all rivers in Belgium bring
-10% more water? How much higher is the top?</li>
-<li><strong>A better bucket.</strong> Put a sponge above your bucket:
-the first 20 millimeters of rain stay in the ground. Does your river
-still rise too early?</li>
-</ul>
+<p><strong>Forest or street.</strong> With more forest and wet land, the
+hole in the bucket gets smaller. With more streets and roofs, it gets
+larger. What happens to the top with 0.02, and with 0.05?</p>
 <details>
-<summary>Hint: a better bucket</summary>
+<summary>The answer</summary>
+
+<p>2,821 m³/s with more forest and 3,706 with more streets, instead of
+3,280. But don&#39;t expect that much from a real forest in a storm like
+this. When the ground is full, it&#39;s full.</p>
+</details>
+
+<p><strong>Who makes the flood?</strong> How much does each basin bring
+to the top in Maastricht? Which one surprises you?</p>
+<details>
+<summary>The answer</summary>
+
+<table>
+<thead>
+<tr>
+<th>Where from</th>
+<th>At the top</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Meuse valley</td>
+<td>661 m³/s</td>
+</tr>
+<tr>
+<td>France</td>
+<td>614 m³/s</td>
+</tr>
+<tr>
+<td>The Sambre</td>
+<td>604 m³/s</td>
+</tr>
+<tr>
+<td>The Ourthe</td>
+<td>467 m³/s</td>
+</tr>
+<tr>
+<td>The Lesse</td>
+<td>370 m³/s</td>
+</tr>
+<tr>
+<td>The Amblève</td>
+<td>304 m³/s</td>
+</tr>
+<tr>
+<td>The Vesdre</td>
+<td>261 m³/s</td>
+</tr>
+</tbody>
+</table>
+<p>But don&#39;t believe these parts: read why in &quot;How sure is this?&quot;.</p>
+</details>
+
+<p><strong>A warmer Earth.</strong> What if all rivers in Belgium bring
+10% more water? How much higher is the top?</p>
+<details>
+<summary>The answer</summary>
+
+<p>3,547 m³/s, that&#39;s 8% higher. The water from France stays the same
+here. In reality, that would grow as well.</p>
+</details>
+
+<p><strong>A better bucket.</strong> Put a sponge above your bucket: the
+first 20 millimeters of rain stay in the ground. Does your river still
+rise too early?</p>
+<details>
+<summary>Hint</summary>
 
 <p>Take the first 20 millimeters off the rain before it goes into the
 bucket. From the rain that is left, a larger part has to come along, or
@@ -737,31 +798,38 @@ you lose water. Choose a new hole as well.</p>
 </details>
 
 <details>
-<summary>Some answers</summary>
+<summary>The answer</summary>
 
-<ul>
-<li><strong>Forest or street:</strong> 2,821 m³/s with more forest and
-3,706 with more streets, instead of 3,280. But don&#39;t expect that much
-from a real forest in a storm like this. When the ground is full, it&#39;s
-full.</li>
-<li><strong>Who makes the flood:</strong> the Meuse valley 661 m³/s,
-France 614, the Sambre 604, the Ourthe 467, the Lesse 370, the Amblève
-304 and the Vesdre 261. But don&#39;t believe these parts: read why in &quot;How
-sure is this?&quot;.</li>
-<li><strong>A warmer Earth:</strong> 3,547 m³/s, that&#39;s 8% higher. The
-water from France stays the same here. In reality, that would grow as
-well.</li>
-<li><strong>A better bucket:</strong> with 20 millimeters in the ground
-and a hole of 0.025, the river does what it should. On 14 July at 12:00,
-the first model had 1,664 m³/s, this one has 966, and the real river had
-970. The top is 3,251 m³/s, on 16 July at 0:00.</li>
-</ul>
+<p>With 20 millimeters in the ground and a hole of 0.025, the river does
+what it should. This is the river on 14 July at 12:00:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>At 12:00</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The first model</td>
+<td>1,664 m³/s</td>
+</tr>
+<tr>
+<td>With a sponge</td>
+<td>966 m³/s</td>
+</tr>
+<tr>
+<td>The real river</td>
+<td>970 m³/s</td>
+</tr>
+</tbody>
+</table>
+<p>The top is 3,251 m³/s, on 16 July at 0:00.</p>
 </details>
 
-<p>Finished, or really stuck? There is a solution as well. Ask your
-parent or teacher: <a href="https://github.com/jquanta/jquanta-climate#for-parents-and-teachers">this
-is where they find it</a>.</p>
-<h2 id="where-the-numbers-come-from">Where the numbers come from</h2>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
+<h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The rain:</strong> <a href="https://zenodo.org/records/7739983">Journée, Goudenhoofdt and
 Delobbe</a>, with the rain gauges of RMI, SPW, HIC and VMM, and with the

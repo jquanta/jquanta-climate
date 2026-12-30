@@ -13,6 +13,7 @@ import org.djunits.quantity.*;
 
 import java.util.ArrayDeque;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Queue;
 import java.util.Set;
 
@@ -58,6 +59,11 @@ public class BelowTheStorm {
         for (String town : new String[]{"Rotterdam", "Amsterdam", "Utrecht", "Groningen", "Maastricht"}) {
             System.out.println(town + ": " + floodHeight(place(town)));
         }
+        Set<Square> coast = dike(COAST);
+        print("The storm, with the Afsluitdijk", flooded(STORM, dike(AFSLUITDIJK)));
+        print("The storm, with a dike of " + coast.size() + " squares along the whole coast", flooded(STORM, coast));
+        coast.removeAll(dike(HOLE));
+        print("The storm, with a hole in that dike", flooded(STORM, coast));
     }
 
     static Length meters(double height) {
@@ -95,13 +101,18 @@ public class BelowTheStorm {
 
     /** Step 3: all squares that the water reaches from the open sea. */
     static Set<Square> flooded(Length sea) {
+        return flooded(sea, Set.of());
+    }
+
+    /** Step 3, with the last extra challenge: the same, but the squares of a dike are always dry. */
+    static Set<Square> flooded(Length sea, Set<Square> dike) {
         Set<Square> wet = new HashSet<>();
         Queue<Square> waiting = new ArrayDeque<>();
         wet.add(COUNTRY.openSea());
         waiting.add(COUNTRY.openSea());
         while (!waiting.isEmpty()) {
             for (Square next : COUNTRY.neighbors(waiting.remove())) {
-                if (canBeWet(next, sea) && wet.add(next)) {
+                if (!dike.contains(next) && canBeWet(next, sea) && wet.add(next)) {
                     waiting.add(next);
                 }
             }
@@ -187,5 +198,32 @@ public class BelowTheStorm {
     /** Such as "54.0%" of all land. */
     static String percent(Set<Square> squares) {
         return String.format("%.1f%%", percentOfLand(squares));
+    }
+
+    /** The dam between Noord-Holland and Friesland, from one end to the other. */
+    static final List<GeoPlace> AFSLUITDIJK = List.of(new GeoPlace(52.930, 5.035), new GeoPlace(53.075, 5.335));
+
+    /** A dike through the sea, from Belgium to Germany, around the whole coast and all islands. */
+    static final List<GeoPlace> COAST = List.of(new GeoPlace(51.36, 3.35), new GeoPlace(51.53, 3.40), new GeoPlace(51.72, 3.62),
+            new GeoPlace(51.85, 3.83), new GeoPlace(51.99, 3.95), new GeoPlace(52.10, 4.22), new GeoPlace(52.47, 4.52),
+            new GeoPlace(52.97, 4.68), new GeoPlace(53.18, 4.80), new GeoPlace(53.32, 5.05), new GeoPlace(53.48, 5.70),
+            new GeoPlace(53.52, 6.40), new GeoPlace(53.53, 6.65), new GeoPlace(53.35, 7.00), new GeoPlace(53.22, 7.23));
+
+    /** Two kilometers of that dike, in front of the harbor of Rotterdam. */
+    static final List<GeoPlace> HOLE = List.of(new GeoPlace(51.990, 3.950), new GeoPlace(52.001, 3.977));
+
+    /** Extra challenge: all squares on the straight lines between these places. */
+    static Set<Square> dike(List<GeoPlace> places) {
+        Set<Square> squares = new HashSet<>();
+        for (int i = 1; i < places.size(); i++) {
+            GeoPlace from = places.get(i - 1);
+            GeoPlace to = places.get(i);
+            // Steps that are so small that you never jump over a square
+            for (double part = 0; part <= 1; part += 0.001) {
+                squares.add(COUNTRY.squareAt(new GeoPlace(from.latitude() + part * (to.latitude() - from.latitude()),
+                        from.longitude() + part * (to.longitude() - from.longitude()))));
+            }
+        }
+        return squares;
     }
 }

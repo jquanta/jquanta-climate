@@ -60,6 +60,16 @@ public class AnEarthWithoutAir {
         for (double blanket = 0.8; blanket <= 1.0001; blanket += 0.05) {
             System.out.printf("Frozen, with a blanket of %.2f: %s%n", blanket, celsius(simulate(degrees(-50), 1, blanket, null, null)));
         }
+
+        // Extra challenges
+        int blankets = 0;
+        while (manyBlankets(VENUS, 1, blankets).lt(degrees(464))) {
+            blankets++;
+        }
+        System.out.println("Venus needs " + blankets + " perfect blankets");
+        System.out.println("The young Sun, and one perfect blanket: " + celsius(manyBlankets(EARTH, 0.7, 1)));
+        Temperature[] moon = coldestAndHottestOnTheMoon();
+        System.out.println("The Moon: from " + celsius(moon[0]) + " to " + celsius(moon[1]));
     }
 
     /** The power of the Sun on 1 square meter that faces it. All light of the Sun is spread over an enormous ball. */
@@ -124,5 +134,40 @@ public class AnEarthWithoutAir {
 
     static Temperature degrees(double value) {
         return new Temperature(value, Temperature.Unit.degC);
+    }
+
+    /**
+     * Extra challenge: the ground under a number of perfect blankets, one on top of the other. One blanket lets half of the
+     * heat out, two let one third out, and so on.
+     */
+    static Temperature manyBlankets(Planet planet, double sun, int blankets) {
+        Power in = absorbed(planet.place(), planet.reflects()).scaleBy(sun * (blankets + 1));
+        double kelvin = Math.pow(in.si / Heat.radiatedPower(GROUND, new Temperature(1, Temperature.Unit.K), 1).si, 0.25);
+        return degrees(kelvin - 273.15);
+    }
+
+    /** Extra challenge: the ground of the Moon holds as much heat as this much water, per square meter. */
+    private static final Mass SOIL = new Mass(50, Mass.Unit.kg);
+    private static final double MOON_REFLECTS = 0.11;
+
+    /** Extra challenge: one spot on the equator of the Moon. A day there takes 29.5 days, and half of it is night. */
+    static Temperature[] coldestAndHottestOnTheMoon() {
+        Duration step = new Duration(10, Duration.Unit.min);
+        int steps = (int) (29.53 * 24 * 6);
+        Temperature ground = degrees(0);
+        Temperature coldest = null;
+        Temperature hottest = null;
+        for (int i = 0; i < 10 * steps; i++) {
+            // How high the Sun is in the sky. At night, it's below the horizon
+            double height = Math.max(0, Math.cos(2 * Math.PI * i / steps));
+            Power in = sunlight(SolarSystem.EARTH).scaleBy((1 - MOON_REFLECTS) * height);
+            ground = ground.add(Heat.warming(in.subtract(lost(ground, 0)).multiply(step), SOIL, Material.WATER));
+            // The first days still depend on how we started
+            if (i >= 9 * steps) {
+                coldest = coldest == null || ground.lt(coldest) ? ground : coldest;
+                hottest = hottest == null || ground.gt(hottest) ? ground : hottest;
+            }
+        }
+        return new Temperature[] {coldest, hottest};
     }
 }

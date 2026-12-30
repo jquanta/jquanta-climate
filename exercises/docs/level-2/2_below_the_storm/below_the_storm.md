@@ -1,10 +1,10 @@
 # Which part of the Netherlands is below the storm?
 
-**Millions of people in the Netherlands live lower than the sea. Take away all dikes, on the computer. How far does the water come, and who gets wet feet?**
+**Millions of people in the Netherlands live lower than the sea. Dikes keep them dry. What if you take away all dikes, on the computer? How far does the water come?**
 
 ![The height of the land from the beach near The Hague to the hills near Utrecht. Behind the dunes, most of the land is lower than the sea. Zoetermeer, Waddinxveen and Woerden lie below the blue line of the sea today. Utrecht lies above it, but below the red line of the storm of 1953](beach_to_hills.svg)
 
-This drawing is made from real numbers. Only the height is stretched, because a real dune would be too small to see. Walk from the beach to the hills, and you go over the dunes, and then down. For more than 40 kilometers, you are lower than the fish in the sea.
+This drawing is made from real numbers. Only the height is stretched, because a real dune would be too small to see. Walk from the beach to the hills, and you go over the dunes, and then down. For more than 40 kilometers, you walk lower than the sea.
 
 In the night of 31 January 1953, a heavy storm pushed the sea against the coast. At Vlissingen, the water came to 4.55 meters. That is the red line. In more than 150 places, the dikes broke. In the Netherlands, 1,836 people died.
 
@@ -17,8 +17,6 @@ How large is the part of the country that needs dikes? You can calculate it, bec
 
 It helps to do [Will this dike hold?](../../level-1/1_will_this_dike_hold/will_this_dike_hold.md) first. There, you find out how high the sea can come, and what a dike does about it.
 
-Guess first: how much of the country would be under water today, without dikes? And in a storm like that of 1953?
-
 ## The land and the sea: zero is in Amsterdam
 
 A height needs a zero. In the Netherlands, that is NAP, in full *Normaal Amsterdams Peil*. Zero is about the average height of the sea. So a field at -4 meters is 4 meters lower than the sea.
@@ -26,6 +24,8 @@ A height needs a zero. In the Netherlands, that is NAP, in full *Normaal Amsterd
 The sea doesn't stay at zero. Twice a day, the tide makes it rise and fall. And a storm that blows toward the land can push it up by some meters more.
 
 Our map has squares of 500 by 500 meters. Each one has one height: the average of its ground, without houses and trees. A dike is only some tens of meters wide, so you don't see it in the average. That is just what we need: **our country has no dikes**. And it has no pumps.
+
+**Guess first:** take away all dikes, on a normal day without a storm. Which part of the Netherlands would be under water: **a tenth**, **a quarter** or **half**?
 
 ## Step 1: lower than the sea
 
@@ -76,7 +76,7 @@ Is that right? PBL, the institute of the Dutch government for the environment, s
 
 The sea is rising, because the Earth gets warmer. How fast it goes, depends on what people do now. The Dutch weather institute KNMI expects 26 to 73 centimeters more at the Dutch coast in 2100 if the world puts little CO₂ into the air, and 59 to 124 centimeters if it is a lot.
 
-Take a sea that is 1 meter higher. How much land is below it now? Guess first: does one meter matter much, for a country that is already so low?
+Take a sea that is 1 meter higher. How much land is below it now? What do you think: does one meter matter much, for a country that is already so low?
 
 <details>
 <summary>The answer</summary>
@@ -148,6 +148,8 @@ depthMap("Low, but dry", dry, TODAY).show();
 | Today | 25.6% | 23.4% | 3,982,595 |
 | 1 meter higher | 37.9% | 36.7% | 7,379,945 |
 
+So on a normal day, about **a quarter** of the country would be under water.
+
 Today, 784 square kilometers are low, but stay dry. The largest places are west of the city of Groningen, in the south of Rotterdam, and on Walcheren, in Zeeland. The one near Rotterdam is only 94 square kilometers, but 299,830 people live there. The land around it, with the harbors, is higher, so it works like a dike.
 
 But look at the sea that is 1 meter higher: almost all of these places are wet now. The water only has to find one low spot in the edge.
@@ -210,6 +212,8 @@ The chart is the steepest between -1 and 2 meters. There, every half meter count
 
 ## Step 5: the night of the storm
 
+Now the storm comes. Say what you think first: how much of the country gets wet now?
+
 Set the sea to `STORM`, 4.55 meters. How much of the country does it reach? How many people live there now?
 
 Then compare it with 1953. In the real flood, 1,500 to 2,000 square kilometers were under water. Why is your answer so different?
@@ -250,32 +254,83 @@ This is not a warning for your street. It is a thought experiment: a country wit
 
 - **From real sources:** the height of the land, the people in every square on 1 January 2023, the height of the sea in 1953, and what KNMI expects.
 - **Our choice:** a sea that is equally high everywhere, and that stays high until all water has gone as far as it can.
-- **Left out:**
-  - **Dikes, dams, pumps and storm barriers.** That was the plan.
-  - **Everything smaller than a square.** A dike, a road on a bank of sand, or a narrow canal can stop the water or let it in. So don't trust the map for one village, and look again at the places that were low but dry: one canal could fill them.
-  - **Rivers.** After a lot of rain, the water can also come from the other side, from Germany and Belgium.
-- **Small differences:** lakes and wide rivers are not land. Small ones are still in our squares, so our country has about 34,750 square kilometers of land, a bit too much. If fewer than five people live in a square, CBS keeps the number secret, and here it counts as 0.
+- **Small differences:** wide rivers and lakes are not land, but small ones are still in our squares. So our country has about 34,750 square kilometers of land, a bit too much. If fewer than five people live in a square, CBS keeps the number secret, and here it counts as 0.
+
+**Left out:**
+
+- **Dikes, dams, pumps and storm barriers.** That was the plan.
+- **Everything smaller than a square.** A road on a bank of sand can stop the water, and a narrow canal can let it in. So look again at the places that were low but dry: one canal could fill them.
+- **Rivers.** After a lot of rain, the water can also come from the other side, from Germany and Belgium.
+
+For the whole country, you are close: you found 25.6% below the sea, and PBL says 26%. For one village, the map can be completely wrong.
 
 ## Extra challenges
 
-- **Low tide.** The sea goes down to -1 meter. Does the land get dry again?
-- **Your own town.** From which height does the sea reach it? Let the computer find it, to 10 centimeters. Trying every height takes long. Can you do it in 12 tries? You find the place of your town on a map on the internet, such as `new GeoPlace(51.9225, 4.4792)` for Rotterdam, and its square with `COUNTRY.squareAt(place)`.
-- **All ice melted.** If all glaciers and ice caps on Earth would melt, the sea would be about 70 meters higher. That would take many centuries at least. What is left of the Netherlands?
-- **Build a dike.** Choose squares that are always dry, and let `canBeWet` say no for them. Where do you need the fewest squares, to keep the most people dry in the storm?
+**Low tide.** The sea goes down to -1 meter. Does the land get dry again?
 
 <details>
-<summary>Some answers</summary>
+<summary>The answer</summary>
 
-- **Low tide:** no. The sea still reaches 7.0% of the land, with 738,520 people. The rest is dry only as long as it is low tide. To dry out the lowest land, you need pumps.
-- **Your own town:** Rotterdam 0.3 meters, Amsterdam 1.2, Utrecht 4.6, Groningen 5.3 and Maastricht 56.3. That's for the center of the town. Rotterdam gets wet first, but the lowest squares of the country are a bit to the northeast of it, at 6.5 meters below zero. For few tries, begin in the middle, at 150 meters. Is the town wet? Then look in the lower half, and otherwise in the upper half. That is how you look for a name in a phone book, and it's called a *binary search*.
-- **All ice melted:** 98.2% of the land is gone. Some hills in the south and the east become islands.
-- **Build a dike:** there is no best answer that we know. Look at the real one: the Afsluitdijk, a dam of 32 kilometers, made the whole IJsselmeer safe behind it.
+No. The sea still reaches 7.0% of the land, with 738,520 people. The rest is dry only as long as it is low tide. To dry out the lowest land, you need pumps.
 
 </details>
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-climate#for-parents-and-teachers).
+**Your own town.** From which height does the sea reach it? Let the computer find it, to 10 centimeters. Trying every height takes long. Can you do it in 12 tries? You find the place of your town on a map on the internet, such as `new GeoPlace(51.9225, 4.4792)` for Rotterdam, and its square with `COUNTRY.squareAt(place)`.
 
-## Where the numbers come from
+<details>
+<summary>The answer</summary>
+
+For the center of these towns:
+
+| Town | The sea reaches it at |
+|---|---|
+| Rotterdam | 0.3 m |
+| Amsterdam | 1.2 m |
+| Utrecht | 4.6 m |
+| Groningen | 5.3 m |
+| Maastricht | 56.3 m |
+
+For few tries, begin in the middle, at 150 meters. Is the town wet? Then look in the lower half, and otherwise in the upper half. That is how you look for a name in a phone book, and it's called a *binary search*.
+
+</details>
+
+**All ice melted.** If all glaciers and ice caps on Earth would melt, the sea would be about 70 meters higher. That would take many centuries at least. What is left of the Netherlands?
+
+<details>
+<summary>The answer</summary>
+
+98.2% of the land is gone. Some hills in the south and the east become islands.
+
+</details>
+
+**Build a dike.** Choose squares that are always dry, and let `canBeWet` say no for them. Begin with the Afsluitdijk, a real dam of 32 kilometers, from `new GeoPlace(52.930, 5.035)` to `new GeoPlace(53.075, 5.335)`. How many people does it keep dry in the storm? And what do you need to keep everybody dry?
+
+<details>
+<summary>Hint: a line of squares</summary>
+
+Go from one end to the other in 1,000 small steps, and put the square of every step in a `Set`. Every square is only once in it.
+
+</details>
+
+<details>
+<summary>The answer</summary>
+
+| Dike | Squares | Land under water |
+|---|---|---|
+| None | 0 | 54.0% |
+| Only the Afsluitdijk | 72 | 54.0% |
+| Along the whole coast | 1,055 | 0.1% |
+| The same, with one hole of 2 kilometers | 1,048 | 53.9% |
+
+The Afsluitdijk alone keeps **85** people dry. The water simply goes around it. The real dam helps a lot, but only because there are dikes on both sides of it.
+
+With a dike through the sea, along the whole coast and around all islands, nobody gets wet. But make one hole in it, in front of Rotterdam, and the water comes in almost everywhere. A dike is only as good as its worst place.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+## Where this comes from
 
 - **The height of the land:** [Actueel Hoogtebestand Nederland](https://www.ahn.nl) (AHN), measured from airplanes, [free for everybody](https://data.overheid.nl/dataset/47567-actueel-hoogtebestand-nederland--ahn--dtm) (CC0 1.0).
 - **The people in the squares, and the outline of the country:** [Statistics Netherlands (CBS)](https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/geografische-data/kaart-van-500-meter-bij-500-meter-met-statistieken) and Kadaster, with the license CC BY 4.0.

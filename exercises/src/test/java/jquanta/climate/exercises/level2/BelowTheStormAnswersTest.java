@@ -97,4 +97,22 @@ public class BelowTheStormAnswersTest {
         assertEquals(km2, COUNTRY.area(squares).getInUnit(Area.Unit.km2), 0.5);
         assertEquals(people, COUNTRY.people(squares));
     }
+
+    /** One dam doesn't help, a dike along the whole coast does, and one hole in it makes nearly everything wet again. */
+    @Test
+    public void testBuildADike() {
+        Set<Square> dam = dike(AFSLUITDIJK);
+        assertEquals(72, dam.size());
+        assertEquals("54.0%", percent(flooded(STORM, dam)));
+        assertEquals(85, COUNTRY.people(flooded(STORM)) - COUNTRY.people(flooded(STORM, dam)));
+
+        Set<Square> coast = dike(COAST);
+        assertEquals(1_055, coast.size());
+        assertEquals("0.1%", percent(flooded(STORM, coast)));
+        assertEquals(0, COUNTRY.people(flooded(STORM, coast)));
+
+        coast.removeAll(dike(HOLE));
+        assertEquals(1_048, coast.size());
+        assertEquals("53.9%", percent(flooded(STORM, coast)));
+    }
 }

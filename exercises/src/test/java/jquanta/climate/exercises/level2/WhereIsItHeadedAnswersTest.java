@@ -3,9 +3,11 @@ package jquanta.climate.exercises.level2;
 import jquanta.climate.exercises.level2.WhereIsItHeaded.Moment;
 import jquanta.climate.exercises.level2.WhereIsItHeaded.Movement;
 import jquanta.climate.storms.Coriolis;
+import jquanta.climate.storms.HurricaneTrack;
 import jquanta.common.maps.GeoPlace;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -102,5 +104,39 @@ public class WhereIsItHeadedAnswersTest {
                 moment.now().place()).times(4).from(moment.now().place());
         assertEquals(167, km(averageMistake(sixHours, ALL)), 0.5);
         assertTrue(Coriolis.parameter(-20) < 0);
+    }
+
+    /** Straight on, as in history, with the wind, and the middle of the three. */
+    @Test
+    public void testYourOwnStorm() {
+        storm("Irma", 144, 232, 160, 138);
+        storm("Dorian", 170, 217, 198, 164);
+        storm("Sandy", 310, 344, 441, 335);
+        // How often is the middle the best of the four, and how often is it worse than all three?
+        Set<String> names = new HashSet<>();
+        ALL.forEach(moment -> names.add(moment.storm().name()));
+        int best = 0;
+        for (String name : names) {
+            double middle = average(name, WhereIsItHeaded::middle);
+            double lowest = Math.min(average(name, WhereIsItHeaded::straightOn),
+                    Math.min(average(name, WhereIsItHeaded::asInHistory), average(name, WhereIsItHeaded::withTheWind)));
+            double highest = Math.max(average(name, WhereIsItHeaded::straightOn),
+                    Math.max(average(name, WhereIsItHeaded::asInHistory), average(name, WhereIsItHeaded::withTheWind)));
+            assertTrue(middle < highest, name);
+            best += middle < lowest ? 1 : 0;
+        }
+        assertEquals(8, best);
+        // On her last day at sea, Sandy went to the west
+        HurricaneTrack sandy = HurricaneTrack.find(STORMS, "Sandy", 2012);
+        LocalDateTime lastDay = LocalDateTime.of(2012, 10, 29, 0, 0);
+        assertTrue(sandy.at(lastDay.plusDays(1)).orElseThrow().place().longitude()
+                < sandy.at(lastDay).orElseThrow().place().longitude() - 1);
+    }
+
+    private static void storm(String name, double straightOn, double history, double wind, double middle) {
+        assertEquals(straightOn, average(name, WhereIsItHeaded::straightOn), 0.5);
+        assertEquals(history, average(name, WhereIsItHeaded::asInHistory), 0.5);
+        assertEquals(wind, average(name, WhereIsItHeaded::withTheWind), 0.5);
+        assertEquals(middle, average(name, WhereIsItHeaded::middle), 0.5);
     }
 }

@@ -58,4 +58,38 @@ public class TheYearWithoutASummerTest {
         assertEquals(-0.10, path.getLast().surface().si, 0.006);
         assertEquals(-0.02, path.getLast().deep().si, 0.001);
     }
+
+    /** Extra challenge: Pinatubo took away half as much. */
+    @Test
+    public void testHalfAsBig() {
+        assertEquals(-0.28, coldest(simulate(WITH_DEEP_SEA, 10, time -> haze(time).scaleBy(0.5))).surface().si, 0.005);
+    }
+
+    /** Extra challenge: a Tambora every year. */
+    @Test
+    public void testEveryYear() {
+        List<Climate> path = simulate(WITH_DEEP_SEA, 51, TheYearWithoutASummer::everyYear);
+        assertEquals(-0.8, average(path, 1), 0.05);
+        assertEquals(-3.2, average(path, 10), 0.05);
+        assertEquals(-3.8, average(path, 50), 0.05);
+        // The hazes overlap: on average, together they take away more than 5 watts
+        double haze = 0;
+        for (int day = 0; day < 365; day++) {
+            haze += everyYear(years(20).add(days(day))).si / 365;
+        }
+        assertEquals(6.4, haze, 0.05);
+        assertEquals(5.7, haze / LESS_HEAT_PER_DEGREE, 0.05);
+    }
+
+    /** Extra challenge: 50 years of spraying, and then a sudden stop. */
+    @Test
+    public void testMakeAVolcano() {
+        List<Climate> path = simulate(WITH_DEEP_SEA, 80, TheYearWithoutASummer::spray);
+        assertEquals(-2.5, after(path, 10), 0.05);
+        assertEquals(-3.0, after(path, 50), 0.05);
+        assertEquals(-1.3, after(path, 55), 0.05);
+        assertEquals(-0.6, after(path, 60), 0.05);
+        // The Earth warms by 0.27 degrees in 10 years now
+        assertEquals(9, (after(path, 60) - after(path, 50)) / 0.27, 0.5);
+    }
 }

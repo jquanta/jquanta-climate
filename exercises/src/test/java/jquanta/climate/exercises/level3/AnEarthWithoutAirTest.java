@@ -52,4 +52,28 @@ public class AnEarthWithoutAirTest {
     private static void assertDegrees(double expected, Temperature temperature) {
         assertEquals(expected, temperature.getInUnit(Temperature.Unit.degC), 0.5);
     }
+
+    /** Step 6: just before it freezes, it is still 11 degrees. When it melts, it jumps to 25. */
+    @Test
+    public void testTheJumps() {
+        assertDegrees(11, simulate(degrees(15), 0.94, BLANKET, null, null));
+        assertTrue(isFrozen(simulate(degrees(-50), 1.12, BLANKET, null, null)));
+        assertDegrees(25, simulate(degrees(-50), 1.14, BLANKET, null, null));
+        assertTrue(isFrozen(simulate(degrees(-50), 1, 0.9, null, null)));
+        assertDegrees(26.6, simulate(degrees(-50), 1, 0.95, null, null));
+    }
+
+    @Test
+    public void testExtraChallenges() {
+        // The same as in step 2 and 4
+        assertDegrees(-18, manyBlankets(EARTH, 1, 0));
+        assertDegrees(30, manyBlankets(EARTH, 1, 1));
+        assertTrue(manyBlankets(VENUS, 1, 110).lt(degrees(464)));
+        assertTrue(manyBlankets(VENUS, 1, 111).gt(degrees(464)));
+        assertDegrees(4, manyBlankets(EARTH, 0.7, 1));
+        assertDegrees(-40, manyBlankets(EARTH, 0.7, 0));
+        Temperature[] moon = coldestAndHottestOnTheMoon();
+        assertDegrees(-177, moon[0]);
+        assertDegrees(109, moon[1]);
+    }
 }

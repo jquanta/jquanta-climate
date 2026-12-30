@@ -43,9 +43,9 @@ public class TheYearWithoutASummer {
     /** What holds the heat. Without a deep sea, no heat goes down. */
     record Planet(Mass surface, Material material, Mass deep) {
 
-        Climate next(Climate now) {
+        Climate next(Climate now, Power haze) {
             Power down = deep == null ? Power.ZERO : watt(MIXING_PER_DEGREE * now.surface().subtract(now.deep()).si);
-            Power in = haze(now.time()).scaleBy(-1).subtract(watt(LESS_HEAT_PER_DEGREE * now.surface().si)).subtract(down);
+            Power in = haze.scaleBy(-1).subtract(watt(LESS_HEAT_PER_DEGREE * now.surface().si)).subtract(down);
             TemperatureDifference surfaceNext = now.surface().add(Heat.warming(in.multiply(STEP), surface, material));
             TemperatureDifference deepNext =
                     deep == null ? now.deep() : now.deep().add(Heat.warming(down.multiply(STEP), deep, material));
@@ -86,6 +86,17 @@ public class TheYearWithoutASummer {
         Climate end = simulate(WITH_DEEP_SEA).getLast();
         System.out.printf("After 10 years: surface %.2f, deep sea %.3f degrees%n", end.surface().si, end.deep().si);
 
+        // Extra challenges
+        print("Half as big, like Pinatubo", simulate(WITH_DEEP_SEA, 10, time -> haze(time).scaleBy(0.5)));
+        List<Climate> everyYear = simulate(WITH_DEEP_SEA, 51, TheYearWithoutASummer::everyYear);
+        for (int year : new int[] {1, 10, 50}) {
+            System.out.printf("A Tambora every year, in year %d: %.1f degrees%n", year, average(everyYear, year));
+        }
+        List<Climate> spray = simulate(WITH_DEEP_SEA, 80, TheYearWithoutASummer::spray);
+        for (int year : new int[] {10, 50, 55, 60}) {
+            System.out.printf("Spraying until year 50, after %d years: %.1f degrees%n", year, after(spray, year));
+        }
+
         chart().show();
         hazeChart().show();
     }
@@ -121,10 +132,15 @@ public class TheYearWithoutASummer {
     }
 
     static List<Climate> simulate(Planet planet) {
+        return simulate(planet, 10, TheYearWithoutASummer::haze);
+    }
+
+    /** The same, for as many years as you want, and with any haze. */
+    static List<Climate> simulate(Planet planet, int years, Haze haze) {
         List<Climate> path = new ArrayList<>();
         path.add(new Climate(Duration.ZERO, TemperatureDifference.ZERO, TemperatureDifference.ZERO));
-        while (path.getLast().time().lt(years(10))) {
-            path.add(planet.next(path.getLast()));
+        while (path.getLast().time().lt(years(years))) {
+            path.add(planet.next(path.getLast(), haze.at(path.getLast().time())));
         }
         return path;
     }
@@ -193,5 +209,35 @@ public class TheYearWithoutASummer {
 
     static Duration years(double value) {
         return days(value * 365.25);
+    }
+
+    /** The sunlight that a haze takes away, at this time. */
+    interface Haze {
+        Power at(Duration time);
+    }
+
+    /** Extra challenge: a Tambora every year, so the haze of all of them together. */
+    static Power everyYear(Duration time) {
+        Power total = Power.ZERO;
+        for (int year = 0; years(year).le(time); year++) {
+            total = total.add(haze(time.subtract(years(year))));
+        }
+        return total;
+    }
+
+    /** Extra challenge: for 50 years, people keep a haze of 5 watts in the air. Then they stop, and it fades. */
+    static Power spray(Duration time) {
+        Duration stop = years(50);
+        return time.lt(stop) ? HAZE : HAZE.scaleBy(Math.exp(-time.subtract(stop).divide(FADES).si));
+    }
+
+    /** The average of the 365 days after this many years. */
+    static double average(List<Climate> path, int year) {
+        int first = (int) (year * 365.25);
+        return path.subList(first, first + 365).stream().mapToDouble(climate -> climate.surface().si).average().orElseThrow();
+    }
+
+    static double after(List<Climate> path, int year) {
+        return path.get((int) (year * 365.25)).surface().si;
     }
 }

@@ -2,7 +2,7 @@
 
 **Behind a dike live thousands of people, lower than the sea. Then the weather forecast says: tonight comes a storm that you see once in 100 years. Do they have to leave?**
 
-![A dike of 12.60 meters high. The sea comes to 4.40 meters, and a wave runs up the slope to 9.73 meters. Behind the dike is a house on low land](dike.svg)
+![A dike of 12.60 meters high. The sea comes to 4.40 meters, and a wave runs up the slope. How high does it come? Behind the dike is a house on low land](dike.svg)
 
 At Westkapelle, in the Netherlands, there has been a dike for hundreds of years. The village lies right behind it. The top is 12.60 meters above the sea. Is that enough? Or is it far too much, and a waste of money?
 
@@ -11,8 +11,6 @@ At Westkapelle, in the Netherlands, there has been a dike for hundreds of years.
 - **Java:** your own methods that use each other, a `while` loop, and a chance
 - **You get:** a dike, and a table of the highest seas
 
-Guess first: a sea that comes once in 100 years is 4.40 meters high. How high is a sea that comes once in 10,000 years? A bit higher, twice as high, or a hundred times as high?
-
 ## The science: the sea isn't flat
 
 Wind that blows over the sea pushes the water toward the coast. There, it can't go any further, so it piles up. That is called a **storm surge**. If it comes at the same time as high tide, the sea can be meters higher than normal.
@@ -20,6 +18,8 @@ Wind that blows over the sea pushes the water toward the coast. There, it can't 
 And on top of that high sea, there are waves.
 
 All heights here are above **NAP**. Zero is about the average height of the sea.
+
+**Guess first:** a sea that comes once in 100 years is 4.40 meters high. How high is a sea that comes once in 10,000 years: **a bit higher**, **twice as high** or **a hundred times as high**?
 
 ## Step 1: a pattern in the table
 
@@ -35,7 +35,7 @@ This is the table of the Dutch government for Vlissingen, close to our dike:
 
 1. Do you see the pattern? What happens every time the storm is ten times as rare?
 2. Open `exercises/src/main/java/jquanta/climate/exercises/level1/WillThisDikeHold.java`, and finish the method `level`. Does it give the numbers of the table?
-3. The law says that this dike must be safe in a storm of once in **4,000** years. How high is the sea then?
+3. For a long time, the law said that this dike must be safe in a storm of once in **4,000** years. How high is the sea then?
 
 <details>
 <summary>Hint</summary>
@@ -64,11 +64,11 @@ return ONCE_A_YEAR.add(TEN_TIMES_RARER.scaleBy(zeros));
 1. The sea comes **55 centimeters** higher, every time.
 3. **5.28 m.**
 
-So 10,000 years isn't a hundred times as high as 100 years. It's only 1.10 meters more.
+So a sea of once in 10,000 years is only **a bit higher** than one of once in 100 years: 1.10 meters. The storm is a hundred times as rare, but the sea isn't a hundred times as high.
 
 </details>
 
-But wait. People have measured the sea there for less than 200 years. How can they know what happens once in 10,000 years? They can't. They draw the line on, just like you did.
+But wait. People have measured the sea there for less than 200 years. How can they know what happens once in 10,000 years? They can't. They make the line longer, just like you did.
 
 **Check yourself.** There are tests for your methods in `exercises/src/test/java/jquanta/climate/exercises/level1/WillThisDikeHoldTest.java`. Remove the line with `@Disabled` above a test to switch it on.
 
@@ -211,7 +211,9 @@ Most dikes that broke in 1953 weren't pushed over. The water ran over the top, a
 
 In that night of 1953, the sea at Vlissingen came to 4.55 meters. With our rule, that's once in 187 years. Many dikes in the southwest were too low and too weak. An engineer, Johan van Veen, had warned about it for years. In the Netherlands, 1,836 people died.
 
-After that, the country chose a number for every dike: how rare must a storm be, before it may go wrong? A higher dike costs more, and needs more space. Sometimes, houses have to go. So the question isn't only "will it hold?", but also: how safe is safe enough, and who pays?
+After that, the country chose a number for every dike: how rare must a storm be, before it may go wrong? Since 2017, the law asks a better question: how large is the chance that the land behind the dike is flooded? A dike can also break in another way than in this exercise.
+
+A higher dike costs more, and needs more space. Sometimes, houses have to go. So the question isn't only "will it hold?", but also: how safe is safe enough, and who pays?
 
 What happens if there are no dikes at all? You find out in [Which part of the Netherlands is below the storm?](../../level-2/2_below_the_storm/below_the_storm.md), with a map of the whole country.
 
@@ -219,32 +221,54 @@ What happens if there are no dikes at all? You find out in [Which part of the Ne
 
 This is an exercise, and not a test of the real dike. The people who look after it use far better programs.
 
+- **Exact:** the chance to see a storm in 80 years, if you know how rare it is.
 - **From real sources:** the table, the height of the dike, the rule for the waves, and what KNMI expects.
 - **Our choice:** a slope of 1 in 6. The real one is between 1 in 4.4 and 1 in 6.6. Also the bottom of the sea at 3.60 meters below NAP, the thickness of the dike, and the sand and clay in it.
-- **The rule of 8** is an old one. Out of 100 waves, 2 come even higher. New formulas also look at how long the waves are, and at a flat piece halfway up the slope. That makes a difference of meters, in both directions.
-- **Left out:** water that seeps under the dike, ships that hit it, rabbits that dig in it, and what engineers did in 2008 to make it stronger.
+- **An old rule:** the rule of 8. Out of 100 waves, 2 come even higher. New formulas also look at how long the waves are, and at a flat piece halfway up the slope.
+
+**Left out:**
+
+- Water that seeps under the dike, ships that hit it, and rabbits that dig in it.
+- What engineers did in 2008 to make the dike stronger.
+
+With a newer formula, the waves can come some meters higher or lower. So this can't tell you if the real dike is high enough. It does show why a slightly higher sea is worse than it sounds.
 
 ## Extra challenges
 
-- **A steeper dike** needs less clay. Make one with a slope of 1 in 3, with `new Dike(...)`. How far do the waves run up in the storm of once in 100 years? Does it hold?
-- **How high is high enough?** Which height does the dike need, if the sea is 1 meter higher and it must still hold once in 10,000 years?
-- **A house for 30 years.** You buy a house behind a dike that holds once in 250 years. What is the chance that it goes wrong while you live there?
+**A steeper dike.** It needs less clay. Make one with a slope of 1 in 3, with `new Dike(...)`. How far do the waves run up in the storm of once in 100 years? Does it hold?
 
 <details>
-<summary>Some answers</summary>
+<summary>The answer</summary>
 
-- **A steeper dike:** 10.67 meters, twice as far. Together with the sea, that's 15.07 meters, so it doesn't hold.
-- **How high is high enough?** 13.23 meters.
-- **A house for 30 years:** 11.3%.
+10.67 meters, twice as far. Together with the sea, that's 15.07 meters, so it doesn't hold.
 
 </details>
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-climate#for-parents-and-teachers).
+**How high is high enough?** Which height does the dike need, if the sea is 1 meter higher and it must still hold once in 10,000 years?
 
-## Where the numbers come from
+<details>
+<summary>The answer</summary>
+
+13.23 meters. That is 63 centimeters more than now.
+
+</details>
+
+**A house for 30 years.** You buy a house behind a dike that holds a storm of once in 250 years, and nothing worse. What is the chance that such a storm comes while you live there?
+
+<details>
+<summary>The answer</summary>
+
+11.3%, or about 1 in 9.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+## Where this comes from
 
 - **The table, and the highest sea:** Rijkswaterstaat, [Kenmerkende waarden kustwateren en grote rivieren](https://open.rijkswaterstaat.nl/publish/pages/31053/kenmerkende_waarden_kustwateren_en_grote_rivieren.pdf), table 6.1, and its [report about the storms of January 2022](https://open.rijkswaterstaat.nl/publish/pages/182216/stormvloedrapport_99_van_29_tm_31_januari_2022.pdf), both in Dutch.
 - **The dike, the 4,000 years, and waves that are half as high as the water is deep:** the [plan to make the dike of Westkapelle stronger](https://acpt.deltaexpertise.hz.nl/images/4/4f/Kustversterkingsplan_Westkapelse_Zeedijk.pdf), in Dutch.
+- **The law since 2017:** the [Dutch Water Act](https://wetten.overheid.nl/BWBR0025458/2023-07-01), with a number for every piece of dike in annex II. In 2024, it became a part of a larger law. In Dutch.
 - **The rule of 8:** formula 7 in the [Technical report wave run-up and wave overtopping at dikes](https://repository.tudelft.nl/record/uuid:d3cb82f1-8e0b-4d85-ae06-542651472f49), 2002.
 - **The rising sea:** the [KNMI'23 climate scenarios](https://klimaatadaptatienederland.nl/kennisdossiers/overstroming/neemt-kans-overstroming-toe/zeespiegelstijging), in Dutch.
 - **The storm of 1953:** [Rijkswaterstaat](https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/watersnoodramp-1953), in Dutch, and the [Canon of the Netherlands](https://www.canonvannederland.nl/en/watersnood), about Johan van Veen. How the dikes broke: [Overtopping resistant dikes](https://marinespecies.org/traits/wiki/Overtopping_resistant_dikes).
