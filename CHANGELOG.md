@@ -34,3 +34,7 @@ The first version, with a dike, real hurricanes, the tide, two floods, and the c
 - `ClimateYear` has seven causes that warm or cool the Earth in one year, and the measured temperature. `ClimateBox` is a small Earth of two boxes of water, that slowly gets warmer.
 - `ElevationGrid` is a country in squares, with the height of the land and the people who live there: ask for the neighbors of a square, and let the water run from the open sea.
 - `Watershed` is the land around a river, with the rain of every hour: read it from two files, let the storm come later, or stop the rain at the hour until which you know it.
+
+### Uses
+
+- Java 25, DJUnits 6.1.0, JQuanta Common 0.7.0 for the charts and maps, JQuanta Physics 0.2.0, and JQuanta Units 0.2.0 for the units in the data files.
