@@ -1,5 +1,6 @@
-# Three made-up moments: the time, the measured height and the tide, in centimeters
-2023-12-01T00:00, -94, -105
-2023-12-01T00:10, -87, -99
+# Three made-up moments: the time, the measured height and the tide. The tide has another unit
+time, measured (cm), tide (m)
+2023-12-01T00:00, -94, -1.05
+2023-12-01T00:10, -87, -0.99
 
-2023-12-01T00:20, 12, 15
+2023-12-01T00:20, 12, 0.15
