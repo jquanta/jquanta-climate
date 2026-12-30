@@ -281,8 +281,9 @@ the most.</p>
 meter. But it burns day and night, on all 510 million square
 kilometers.</p>
 <h2 id="step-3-the-suspects">Step 3: the suspects</h2>
-<p><code>YEARS</code> has all years. Each one has a <code>Map</code>
-with seven causes, in watts per square meter:</p>
+<p><a href="https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/world/igcc/years.csv"><code>YEARS</code></a>
+has all years. Each one has a <code>Map</code> with seven causes, in
+watts per square meter:</p>
 <table>
 <thead>
 <tr>
@@ -345,10 +346,11 @@ that CO₂ does a little more than the formula of 1998 says.</p>
 <h2 id="step-4-a-slow-earth">Step 4: a slow Earth</h2>
 <p>If you light a fire under a large pan of soup, it doesn&#39;t boil at
 once. The Earth is like that. Most of the heat goes into the sea.</p>
-<p><code>ClimateBox</code> is an Earth of two boxes of water. The top
-box, of 55 meters, is the upper sea with the air. The deep box is 800
-meters. When the top gets warmer, it loses more heat to space, and it
-also gives heat to the deep sea.</p>
+<p><a href="https://github.com/jquanta/jquanta-climate/blob/master/lib/src/main/java/jquanta/climate/balance/ClimateBox.java"><code>ClimateBox</code></a>
+is an Earth of two boxes of water. The top box, of 55 meters, is the
+upper sea with the air. The deep box is 800 meters. When the top gets
+warmer, it loses more heat to space, and it also gives heat to the deep
+sea.</p>
 <p>It remembers its state: how warm both boxes are. Every year, you give
 it the old state and the extra energy, and it gives you the new one:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>now <span class="op">=</span> ClimateBox<span class="op">.</span><span class="fu">AVERAGE</span><span class="op">.</span><span class="fu">after</span><span class="op">(</span>now<span class="op">,</span> watts<span class="op">,</span> ONE_YEAR<span class="op">);</span></span></code></pre></div>

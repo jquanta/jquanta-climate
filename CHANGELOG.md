@@ -23,6 +23,7 @@ The first version, with a dike, real hurricanes, the tide, two floods, and the c
 
 - [The homepage](https://jquanta.dev/climate/) shows all exercises.
 - [For teachers](https://jquanta.dev/climate/docs/for_teachers.html) shows which topics the exercises cover, what they build on, and helps you choose an exercise, do it for real, and discuss it.
+- On many exercise pages, the names of data and of ready-made code are links now. One click shows you the numbers or the code on GitHub.
 
 ### The library
 

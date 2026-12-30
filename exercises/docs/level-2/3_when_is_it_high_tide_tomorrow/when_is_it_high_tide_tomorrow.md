@@ -34,7 +34,7 @@ Open `exercises/src/main/java/jquanta/climate/exercises/level2/HighTideTomorrow.
 A high tide is a moment that is higher than its neighbors. For a computer, that is easy to check:
 
 1. Finish the method `highTides`. Look at every moment, and at this many neighbors before it and after it. Is none of them higher? Then it is a high tide. If the sea stays at the top for a while, take only the first moment.
-2. How many high tides do you find in `DECEMBER` with 1 neighbor on each side? And with 6 neighbors, one hour? And with 18?
+2. How many high tides do you find in [`DECEMBER`](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/netherlands/rijkswaterstaat/sea_vlissingen_december_2023.csv) with 1 neighbor on each side? And with 6 neighbors, one hour? And with 18?
 3. The answers are not the same. Which high tides are wrong? Print them, and look at their heights.
 
 <details>
@@ -259,7 +259,7 @@ Now you can answer the question. Your waves never stop, so you can ask them for 
 1. Finish the method `highTidesOn`. Go through the day in steps of ten minutes. A high tide is higher than ten minutes earlier, and not lower than ten minutes later.
 2. When was it high tide on 25 December 2023? Your program has never seen that day. Compare it with the real sea: 0:20 and 12:30.
 3. When is it high tide **tomorrow**? Then look it up at [Rijkswaterstaat](https://waterinfo.rws.nl/), in Dutch: choose Vlissingen. In summer, add one hour to your answer, for summer time.
-4. `EXPERTS` has all high tides of 2026, as Rijkswaterstaat calculated them. `minutesWrong(EXPERTS, average, both)` compares them with yours. How far are you off, three years later?
+4. [`EXPERTS`](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/netherlands/rijkswaterstaat/high_tides_vlissingen_2026.csv) has all high tides of 2026, as Rijkswaterstaat calculated them. `minutesWrong(EXPERTS, average, both)` compares them with yours. How far are you off, three years later?
 
 <details>
 <summary>Hint</summary>
@@ -300,7 +300,7 @@ In the chart of step 4, one high tide stands out: 21 December. That was storm Pi
 1. Finish the method `surge`, with the tide of the experts.
 2. Finish the method `highest`: the moment with the highest number. You decide which number: `highest(DECEMBER, level -> cm(surge(level)))` gives you the highest surge.
 3. When was the sea the highest in the storm of 2023? And when was the surge the highest?
-4. Now do the same for `FLOOD`, the heights around 1 February 1953. That night, the dikes broke in more than 150 places, and 1,836 people died in the Netherlands. When was the surge the highest? Was it high tide?
+4. Now do the same for [`FLOOD`](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/netherlands/rijkswaterstaat/sea_vlissingen_february_1953.csv), the heights around 1 February 1953. That night, the dikes broke in more than 150 places, and 1,836 people died in the Netherlands. When was the surge the highest? Was it high tide?
 5. What if the highest surge had come together with that high tide?
 
 <details>

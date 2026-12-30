@@ -72,7 +72,7 @@ Every time it doubles, you get the same extra. The first bit counts the most.
 
 ## Step 3: the suspects
 
-`YEARS` has all years. Each one has a `Map` with seven causes, in watts per square meter:
+[`YEARS`](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/world/igcc/years.csv) has all years. Each one has a `Map` with seven causes, in watts per square meter:
 
 | Cause | What it is |
 |---|---|
@@ -102,7 +102,7 @@ The CO₂ here is a bit higher than in step 2. Newer research found that CO₂ d
 
 If you light a fire under a large pan of soup, it doesn't boil at once. The Earth is like that. Most of the heat goes into the sea.
 
-`ClimateBox` is an Earth of two boxes of water. The top box, of 55 meters, is the upper sea with the air. The deep box is 800 meters. When the top gets warmer, it loses more heat to space, and it also gives heat to the deep sea.
+[`ClimateBox`](https://github.com/jquanta/jquanta-climate/blob/master/lib/src/main/java/jquanta/climate/balance/ClimateBox.java) is an Earth of two boxes of water. The top box, of 55 meters, is the upper sea with the air. The deep box is 800 meters. When the top gets warmer, it loses more heat to space, and it also gives heat to the deep sea.
 
 It remembers its state: how warm both boxes are. Every year, you give it the old state and the extra energy, and it gives you the new one:
 
