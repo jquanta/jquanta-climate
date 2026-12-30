@@ -23,7 +23,7 @@ The Earth turns around under these bulges once a day. So you meet two of them: t
 
 But the Moon doesn't wait. It goes around the Earth in about a month, the same way as the Earth turns. After one full turn, the Moon is a bit further, and the Earth needs about 50 minutes more to catch up. From Moon to Moon takes 24 hours and 50 minutes.
 
-Heights are in centimeters above NAP: that is about the average height of the sea. All times are winter time.
+Heights are in centimeters above NAP: that is about the average height of the sea. All times are winter time. The first line of the file says that the heights are in centimeters, and your program reads the unit from there. Are you curious how? See [JQuanta Units](https://jquanta.dev/docs/jquanta_units.html).
 
 **Guess first:** today, it is high tide at noon. What is the sea like in exactly a week, at noon: **high tide again**, **low tide** or **halfway**?
 
