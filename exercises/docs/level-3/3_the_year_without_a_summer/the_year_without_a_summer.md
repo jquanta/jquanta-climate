@@ -2,7 +2,7 @@
 
 **In April 1815, a volcano erupted in Indonesia. In June 1816, it snowed in the state of New York. Can one volcano do that? And why did it take a year?**
 
-![A volcano blows gas high into the sky. It spreads out as a thin haze that stops a part of the sunlight, above a sea that cools down slowly](tambora.svg)
+![A volcano blows gas high into the sky. It spreads out as a thin haze that stops a part of the sunlight. Below it are the land and the sea](tambora.svg)
 
 On 10 April 1815, Mount Tambora exploded. The mountain lost more than a kilometer of its height, and tens of thousands of people died.
 
@@ -20,6 +20,8 @@ Do [An Earth without air](../2_an_earth_without_air/an_earth_without_air.md) fir
 You may think of dark clouds of ash, but ash falls down quickly. The gas *sulfur dioxide* is what counts. Tambora blew about 60 million tons of it into the air, much of it higher than the clouds. There, it turned into tiny droplets. It never rains that high up, so the droplets stayed for a long time. They made a thin haze around the whole Earth, and it sent a part of the sunlight back into space.
 
 When the haze was at its thickest, the Earth got about **5 W less** on every square meter, on average.
+
+**Guess first:** it snowed in June. How much colder did the whole Earth get, on average over the year: **half a degree**, **3 degrees** or **10 degrees**?
 
 ## Step 1: is 5 watts a lot?
 
@@ -51,7 +53,7 @@ It gets colder until that makes up for the 5 W. How many degrees is that?
 
 5 ÷ 1.13 = 4.4 degrees colder. That is close to an ice age!
 
-But after Tambora, the whole Earth was only 0.4 to 0.7 degrees colder. So we are wrong by a factor of 8. What did we forget?
+But after Tambora, the whole Earth was only about **half a degree** colder: scientists say 0.4 to 0.7. So our answer is about 8 times too large. What did we forget?
 
 </details>
 
@@ -179,23 +181,56 @@ It's an *average*, over the whole Earth and the whole season. Some places had a 
 
 - **Measured:** the sunlight, and the temperatures in Geneva.
 - **From scientists:** the sulfur, the 5 W/m², the one year in which the haze fades, and the numbers for the sea. Those are averages of big climate models, and the models don't agree completely. For the heat that the deep sea can hold, they differ by about 60%.
-- **Left out:** winds, clouds, seasons, and the difference between land and sea. So your program can tell you something about the whole Earth, but nothing about New York.
-- **Left out:** another large eruption around 1808, and nobody knows for sure where that was. The Earth was perhaps still a bit cold from that one when Tambora erupted.
+
+**Left out:**
+
+- Winds, clouds, seasons, and the difference between land and sea.
+- Another large eruption around 1808. Nobody knows for sure where that was. The Earth was perhaps still a bit cold from that one when Tambora erupted.
+
+So your program can tell you something about the whole Earth, to about 0.2 degrees. It can tell you nothing about New York.
 
 ## Extra challenges
 
-- **Half as big.** Pinatubo, in 1991, took away about half as much sunlight. How much colder did it get? Look up what was measured.
-- **A volcano every year.** Let a Tambora erupt every year. Where does it end? Compare it with step 2.
-- **Make a volcano?** Some people want to spray sulfur high in the air on purpose, to cool the Earth. What happens in your program if they do it for 50 years, and then suddenly stop?
+**Half as big.** Pinatubo, in 1991, took away about half as much sunlight. How much colder did it get? Compare it with what was measured.
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-climate#for-parents-and-teachers).
+<details>
+<summary>The answer</summary>
 
-## Where the numbers come from
+**0.28 degrees** colder, so half as much as Tambora. In [the measurements](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/world/igcc/years.csv), 1992 was 0.20 degrees colder than 1991. That's close. But single years also jump by chance.
+
+</details>
+
+**A volcano every year.** Let a Tambora erupt every year. Where does it end? Compare it with step 2.
+
+<details>
+<summary>The answer</summary>
+
+After 10 years, it's 3.2 degrees colder, and after 50 years 3.8. It goes on, but slowly, because the deep sea has to cool down as well. In the end, it's 5.7 degrees.
+
+That's more than the 4.4 degrees of step 2. The haze of last year is still there when the next one comes. Together, they take away 6.4 watts on average, and not 5.
+
+</details>
+
+**Make a volcano?** Some people want to spray sulfur high in the air on purpose, to cool the Earth. What happens in your program if they keep a haze of 5 W/m² in the air for 50 years, and then suddenly stop?
+
+<details>
+<summary>The answer</summary>
+
+After 50 years, the Earth is 3.0 degrees colder than without the haze. Then they stop, and the haze is gone in a few years. Ten years later, only 0.6 degrees of the cold is left.
+
+So it gets 2.4 degrees warmer in 10 years. That is about 9 times as fast as the Earth gets warmer now, and that is already fast for plants, animals and farmers. So whoever begins with it, can't just stop. And spraying doesn't take away any CO₂.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+## Where this comes from
 
 - **The sulfur, the 5 W/m², Pinatubo and Geneva:** C. C. Raible and others, [Tambora 1815 as a test case for high impact volcanic eruptions](https://climate.envsci.rutgers.edu/pdf/RaibleTambora_wcc407.pdf), 2016.
 - **How the haze forms and fades:** the [IPCC](https://archive.ipcc.ch/publications_and_data/ar4/wg1/en/ch2s2-7-2.html), 2007: 35 days, and 12 to 14 months.
 - **The numbers of the climate and the sea:** O. Geoffroy and others, *Transient Climate Response in a Two-Layer Energy-Balance Model*, Journal of Climate, 2013, as listed in [this article](https://arxiv.org/pdf/2411.10768). We wrote the heat that the sea can hold as kilograms of water.
 - **0.4 to 0.7 degrees, the snow, the eruption of 1808 and Frankenstein:** [Year Without a Summer](https://en.wikipedia.org/wiki/Year_Without_a_Summer) on Wikipedia.
 - **The mountain, and the summers of 1816 to 1818:** [1815 eruption of Mount Tambora](https://en.wikipedia.org/wiki/1815_eruption_of_Mount_Tambora) on Wikipedia, after Briffa and others.
+- **The temperature of 1991 and 1992, and how fast the Earth gets warmer now:** [Indicators of Global Climate Change 2025](https://essd.copernicus.org/articles/18/3889/2026/): 0.27 degrees in ten years.
 
 **Next:** [When does the rain from the Ardennes reach Maastricht?](../4_rain_to_maastricht/rain_to_maastricht.md), about the flood of 2021, and how early you could have known.

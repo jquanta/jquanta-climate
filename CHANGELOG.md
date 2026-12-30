@@ -18,6 +18,7 @@ The first version, with a dike, real hurricanes, the tide, two floods, and the c
 - [An Earth without air](https://jquanta.dev/climate/exercises/docs/level-3/2_an_earth_without_air/an_earth_without_air.html): find the temperature at which the Earth loses as much as it gets, give it a blanket of air, and let it freeze. It comes from JQuanta Physics.
 - [The year without a summer](https://jquanta.dev/climate/exercises/docs/level-3/3_the_year_without_a_summer/the_year_without_a_summer.html): let Tambora erupt in 1815, and find out how the sea makes the cold smaller and later. It comes from JQuanta Physics.
 - [When does the rain from the Ardennes reach Maastricht?](https://jquanta.dev/climate/exercises/docs/level-3/4_rain_to_maastricht/rain_to_maastricht.html): build the flood of July 2021 from the real rain, with a few buckets with a hole, and find out how early you could have known. It comes from JQuanta Geography.
+- All exercises are easier to read. Before you start, you guess the answer from three choices. Almost every extra challenge has an answer now, and every page tells what is measured, what we chose, and what we left out.
 
 ### The website
 

@@ -182,8 +182,6 @@ records, lists, and testing which idea is the best</li>
 946 storms</a> on the Atlantic Ocean since 1950, and <a href="https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/atlantic/era5/heights.csv">the
 pressure around 15 hurricanes</a></li>
 </ul>
-<p>Guess first: how many kilometers wrong is your forecast for tomorrow,
-on average? 20, 200 or 1,000?</p>
 <h2 id="the-science-a-cork-in-a-river">The science: a cork in a
 river</h2>
 <p>A hurricane looks strong, with winds of 200 km an hour. But that wind
@@ -191,6 +189,10 @@ goes around in a circle. The storm as a whole has no engine to go
 anywhere. It floats along with the air around it, like a cork in a
 river. So if you know how the river of air flows, you know where the
 storm goes.</p>
+<p><strong>Guess first:</strong> you are going to forecast where
+hurricanes are tomorrow. How many kilometers wrong will you be, on
+average: <strong>20</strong>, <strong>200</strong> or
+<strong>1,000</strong>?</p>
 <h2 id="step-1-straight-on">Step 1: straight on</h2>
 <p>Open
 <code>exercises/src/main/java/jquanta/climate/exercises/level2/WhereIsItHeaded.java</code>.
@@ -413,7 +415,7 @@ their pressure.</p>
 <li>Finish <code>middle</code>: the average of the three forecasts.</li>
 <li>Finish <code>averageMistake</code>, for one forecast and a list of
 moments. The forecasts are in <code>FORECASTS</code>.</li>
-<li>Guess which of them wins. Then run it.</li>
+<li>Which of them wins? Say what you think, and then run it.</li>
 </ol>
 <details>
 <summary>Hint</summary>
@@ -456,9 +458,11 @@ in a <code>Map</code>, and give them to another method.</p>
 </tr>
 </tbody>
 </table>
+<p>So your ideas are 165 to 240 km wrong: about
+<strong>200</strong>.</p>
 <p>The middle is better than each of the three! They make different
-mistakes: if one is too far to the left, another one is too far to the
-right. Real forecasters do the same, with many large programs.</p>
+mistakes: if one is too far to the left, another one is often too far to
+the right. Real forecasters do the same, with many large programs.</p>
 </details>
 
 <p>Now look at single storms. For Joaquin, the wind is much better than
@@ -495,8 +499,9 @@ once: people can leave earlier, and fewer people have to leave for
 nothing.</p>
 <h2 id="how-sure-is-this">How sure is this?</h2>
 <ul>
-<li><strong>Measured:</strong> the roads of the storms. In the 1950s,
-planes flew through them. Now, satellites watch them all day.</li>
+<li><strong>From real sources:</strong> the roads of the storms. In the
+1950s, planes flew through them. Now, satellites watch them all
+day.</li>
 <li><strong>Calculated afterwards:</strong> the pressure. ERA5 mixes a
 computer model with all measurements, also the ones that came in later.
 A forecaster in 2005 had a slightly worse map.</li>
@@ -504,43 +509,93 @@ A forecaster in 2005 had a slightly worse map.</li>
 500, 600 and 700 hectopascal, and distances from 300 to 900 km. We kept
 the best one for these 15 storms. With new storms, it will probably be a
 bit worse.</li>
-<li><strong>Left out:</strong> how the pressure changes during the day,
-and that a storm pushes the air around it aside. Real programs calculate
-that for the whole Earth. The National Hurricane Center is about 64 km
-wrong after one day.</li>
-<li><strong>Two out of three</strong> is about the past. The next storm
-hasn&#39;t read our list.</li>
 </ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li>How the pressure changes during the day.</li>
+<li>That a storm pushes the air around it aside.</li>
+</ul>
+<p>Real programs calculate both, for the whole Earth. After one day, the
+National Hurricane Center is about 64 km wrong, and you are 165 km
+wrong. And two out of three is about the past: the next storm hasn&#39;t
+read our list.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
-<ul>
-<li><strong>Trust the best ones more.</strong> Straight on and the wind
+<p><strong>Trust the best ones more.</strong> Straight on and the wind
 are better than history. Count them twice, and history once. Does it
-help?</li>
-<li><strong>Look closer.</strong> Use the last 6 hours for straight on,
-and not the last 12. Is newer better?</li>
-<li><strong>Your own storm.</strong> Take another hurricane, such as
-Irma, Dorian or Sandy, and look at the map of every day.</li>
-<li><strong>South of the equator.</strong> What does
-<code>Coriolis.parameter</code> say for −20 degrees? On which side is
-the low pressure there?</li>
-</ul>
+help?</p>
 <details>
-<summary>Some answers</summary>
+<summary>The answer</summary>
 
-<ul>
-<li><strong>Trust the best ones more:</strong> 161 km, and it was 165. A
-small win.</li>
-<li><strong>Look closer:</strong> 167 km, and it was 183.</li>
-<li><strong>South of the equator:</strong> it&#39;s less than zero, so
-everything bends to the left, and the low pressure is on your
-right.</li>
-</ul>
+<p>161 km, and it was 165. A small win.</p>
 </details>
 
-<p>Finished, or really stuck? There is a solution as well. Ask your
-parent or teacher: <a href="https://github.com/jquanta/jquanta-climate#for-parents-and-teachers">this
-is where they find it</a>.</p>
-<h2 id="where-the-numbers-come-from">Where the numbers come from</h2>
+<p><strong>Look closer.</strong> Use the last 6 hours for straight on,
+and not the last 12. Is newer better?</p>
+<details>
+<summary>The answer</summary>
+
+<p>Yes: 167 km, and it was 183.</p>
+</details>
+
+<p><strong>Your own storm.</strong> Take another hurricane, such as
+Irma, Dorian or Sandy, and look at the map of every day. Which idea is
+the best for your storm?</p>
+<details>
+<summary>The answer</summary>
+
+<p>On average, they are this many kilometers wrong:</p>
+<table>
+<thead>
+<tr>
+<th>Storm</th>
+<th>Straight on</th>
+<th>As in history</th>
+<th>With the wind</th>
+<th>The middle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Irma</td>
+<td>144</td>
+<td>232</td>
+<td>160</td>
+<td><strong>138</strong></td>
+</tr>
+<tr>
+<td>Dorian</td>
+<td>170</td>
+<td>217</td>
+<td>198</td>
+<td><strong>164</strong></td>
+</tr>
+<tr>
+<td>Sandy</td>
+<td><strong>310</strong></td>
+<td>344</td>
+<td>441</td>
+<td>335</td>
+</tr>
+</tbody>
+</table>
+<p>Of our 15 storms, the middle is the best for 8. And it is never worse
+than all three. Sandy was hard for all of them: on her last day, she
+turned to the west, toward the coast of New Jersey.</p>
+</details>
+
+<p><strong>South of the equator.</strong> What does
+<code>Coriolis.parameter</code> say for −20 degrees? On which side is
+the low pressure there?</p>
+<details>
+<summary>The answer</summary>
+
+<p>It&#39;s less than zero. So everything bends to the left, and with your
+back to the wind, the low pressure is on your right.</p>
+</details>
+
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
+<h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The roads of the storms:</strong> HURDAT2, by the National
 Hurricane Center of the United States. See <a href="https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/atlantic/hurdat2/SOURCE.md">the

@@ -7,11 +7,11 @@
 It is like a detective story. There are seven suspects, and each of them left traces: in ice, in old air, in the light of the Sun. For each year since 1750, scientists know how much energy each of them added, or took away. You build a small Earth in your computer. Then you let the suspects go one by one, and look at what happens.
 
 - **Level:** 3, from about 17 years old
-- **Earth:** the energy that comes in and goes out, greenhouse gases, volcanoes and smoke
+- **The Earth:** the energy that comes in and goes out, greenhouse gases, volcanoes and smoke
 - **Java:** a simulation that remembers, an `EnumSet`, and comparing a model with measurements
 - **You get:** seven causes for every year from 1750 to 2025, the measured temperature, and a model of the sea in two boxes
 
-Guess first: how much warmer would the Earth be now if there were no people, only the Sun and volcanoes? A degree colder, the same, or half a degree warmer?
+**Guess first:** suppose that people had changed nothing, and there were only the Sun and volcanoes. What would the Earth be now, compared to the time of the first trains: **a degree colder**, **about the same** or **half a degree warmer**?
 
 ## Step 1: an Earth of ice
 
@@ -37,7 +37,7 @@ Kelvin is Celsius plus 273.15. The method `celsius(temperature)` gives you the n
 <summary>The answer</summary>
 
 3. **−18 °C.** The sea would freeze.
-4. **391 watts.** But only 240 leave the Earth. The other 151 are kept by the greenhouse gases in the air, mostly water vapor and CO₂.
+4. **391 watts.** But only 240 leave the Earth. The other 151 are held back by the air: by greenhouse gases, mostly water vapor and CO₂, and by the clouds.
 
 </details>
 
@@ -47,7 +47,7 @@ So greenhouse gases are not bad. Without them, there would be nobody here to ask
 
 ## Step 2: more CO₂
 
-In 1750, 278 of every million particles in the air were CO₂. In 2025, it's 426. We write that as ppm: parts per million. More CO₂ keeps more heat. In 1998, scientists found a short formula for how much:
+In 1750, 278 of every million molecules in the air were CO₂. In 2025, it's 426. We write that as ppm: parts per million. More CO₂ keeps more heat. In 1998, scientists found a short formula for how much:
 
 **extra watts per square meter = 5.35 × ln(CO₂ now ÷ CO₂ in 1750)**
 
@@ -153,7 +153,7 @@ A set with one cause is `EnumSet.of(Cause.SUN)`. Then draw them: `chart().show()
 | Only CO₂ | 1.13 degrees |
 | Everything, without smoke | 2.21 degrees |
 
-It was us. Without people, the line stays almost flat.
+It was us. Without people, the Earth would be **about the same**: only 0.16 degrees warmer.
 
 </details>
 
@@ -206,28 +206,47 @@ What to do about it is not a question for a program. Who should begin: the count
 
 - **Measured:** the temperature since 1850, and the CO₂. Before 1958, the CO₂ comes from air bubbles in old ice.
 - **From scientists, with some doubt:** the energy of each cause. For CO₂, they are quite sure. For smoke, they aren't: together, the causes of people are between 2.35 and 3.83 watts.
-- **The model** has the average of 16 large climate models. It says 3.3 degrees when CO₂ doubles. The best estimate now is 3. That's one reason why your Earth gets too warm.
-- **Better methods** say that people caused 1.24 degrees of the 1.26. You found 1.41. The conclusion is the same.
-- **Left out:** warm and cold years by chance, such as El Niño. That's why the measured line jumps, and yours doesn't. Also places: the land and the Arctic get warm much faster than the sea.
+- **The average of 16 models:** the numbers of your two boxes. They say 3.3 degrees when CO₂ doubles, and the best estimate now is 3. That's one reason why your Earth gets too warm.
+
+**Left out:**
+
+- **Warm and cold years by chance**, such as El Niño. That's why the measured line jumps, and yours doesn't.
+- **Places.** The land and the Arctic get warm much faster than the sea.
+
+Your Earth gets about 0.3 degrees too warm. With better methods, scientists say that people caused 1.24 of the 1.26 degrees, and you found 1.41. The conclusion is the same.
 
 ## Extra challenges
 
-- **The year without a summer.** In 1815, the volcano Tambora exploded. How cold does your Earth get in the years after it? Then read [The year without a summer](../3_the_year_without_a_summer/the_year_without_a_summer.md).
-- **Clean air.** Suppose that all smoke is gone from 2026 on, and the rest stays the same. How warm is it in 2050?
-- **Another Earth.** The third number of a `ClimateBox` says how many watts the Earth loses for every degree. Nobody knows it exactly: 0.93 and 1.48 are also possible. How much warming do people cause with these?
+**The year without a summer.** In 1815, the volcano Tambora exploded. How cold does your Earth get in the years after it?
 
 <details>
-<summary>Some answers</summary>
+<summary>The answer</summary>
 
-- **The year without a summer:** 1.5 degrees colder than in 1850 to 1900, in 1817. That's probably too much, like for Krakatau.
-- **Clean air:** 2.33 degrees, and not 1.79. Still, clean air saves millions of lives.
-- **Another Earth:** 1.58 and 1.20 degrees. So also there, it was us.
+1.5 degrees colder than in 1850 to 1900, in 1817. That's probably too much, like for Krakatau. You find out more in [The year without a summer](../3_the_year_without_a_summer/the_year_without_a_summer.md).
 
 </details>
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-climate#for-parents-and-teachers).
+**Clean air.** Suppose that all smoke is gone from 2026 on, and the rest stays the same. How warm is it in 2050?
 
-## Where the numbers come from
+<details>
+<summary>The answer</summary>
+
+2.33 degrees, and not 1.79. Still, clean air saves millions of lives.
+
+</details>
+
+**Another Earth.** The third number of a `ClimateBox` says how many watts the Earth loses for every degree. Nobody knows it exactly: 0.93 and 1.48 are also possible. How much warming do people cause with these?
+
+<details>
+<summary>The answer</summary>
+
+1.58 and 1.20 degrees. So also there, it was us.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+## Where this comes from
 
 - **The causes, the CO₂ and the temperature:** [Indicators of Global Climate Change 2025](https://essd.copernicus.org/articles/18/3889/2026/), by Piers Forster and many others. See [the source](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/world/igcc/SOURCE.md).
 - **The formula for CO₂:** G. Myhre and others, [New estimates of radiative forcing due to well mixed greenhouse gases](https://doi.org/10.1029/98GL01908), 1998.

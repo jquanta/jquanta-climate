@@ -13,11 +13,11 @@ You get what the forecasters had: the road until now, the storms of the past, an
 - **Java:** an `interface` for a forecast, records, lists, and testing which idea is the best
 - **You get:** [all 946 storms](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/atlantic/hurdat2/hurricanes.csv) on the Atlantic Ocean since 1950, and [the pressure around 15 hurricanes](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/atlantic/era5/heights.csv)
 
-Guess first: how many kilometers wrong is your forecast for tomorrow, on average? 20, 200 or 1,000?
-
 ## The science: a cork in a river
 
 A hurricane looks strong, with winds of 200 km an hour. But that wind goes around in a circle. The storm as a whole has no engine to go anywhere. It floats along with the air around it, like a cork in a river. So if you know how the river of air flows, you know where the storm goes.
+
+**Guess first:** you are going to forecast where hurricanes are tomorrow. How many kilometers wrong will you be, on average: **20**, **200** or **1,000**?
 
 ## Step 1: straight on
 
@@ -175,7 +175,7 @@ So if you look at one day, you can "prove" that any of the three is the best. Yo
 
 1. Finish `middle`: the average of the three forecasts.
 2. Finish `averageMistake`, for one forecast and a list of moments. The forecasts are in `FORECASTS`.
-3. Guess which of them wins. Then run it.
+3. Which of them wins? Say what you think, and then run it.
 
 <details>
 <summary>Hint</summary>
@@ -195,7 +195,9 @@ A `Forecast` is an `interface` with one method: `forecast.tomorrow(moment)`. Tha
 | With the wind | 181 km |
 | The middle of the three | **165 km** |
 
-The middle is better than each of the three! They make different mistakes: if one is too far to the left, another one is too far to the right. Real forecasters do the same, with many large programs.
+So your ideas are 165 to 240 km wrong: about **200**.
+
+The middle is better than each of the three! They make different mistakes: if one is too far to the left, another one is often too far to the right. Real forecasters do the same, with many large programs.
 
 </details>
 
@@ -224,31 +226,66 @@ So a good forecast is only the first step. The people who hear it must believe i
 
 ## How sure is this?
 
-- **Measured:** the roads of the storms. In the 1950s, planes flew through them. Now, satellites watch them all day.
+- **From real sources:** the roads of the storms. In the 1950s, planes flew through them. Now, satellites watch them all day.
 - **Calculated afterwards:** the pressure. ERA5 mixes a computer model with all measurements, also the ones that came in later. A forecaster in 2005 had a slightly worse map.
 - **Our choice, and a bit unfair:** we tried heights of 500, 600 and 700 hectopascal, and distances from 300 to 900 km. We kept the best one for these 15 storms. With new storms, it will probably be a bit worse.
-- **Left out:** how the pressure changes during the day, and that a storm pushes the air around it aside. Real programs calculate that for the whole Earth. The National Hurricane Center is about 64 km wrong after one day.
-- **Two out of three** is about the past. The next storm hasn't read our list.
+
+**Left out:**
+
+- How the pressure changes during the day.
+- That a storm pushes the air around it aside.
+
+Real programs calculate both, for the whole Earth. After one day, the National Hurricane Center is about 64 km wrong, and you are 165 km wrong. And two out of three is about the past: the next storm hasn't read our list.
 
 ## Extra challenges
 
-- **Trust the best ones more.** Straight on and the wind are better than history. Count them twice, and history once. Does it help?
-- **Look closer.** Use the last 6 hours for straight on, and not the last 12. Is newer better?
-- **Your own storm.** Take another hurricane, such as Irma, Dorian or Sandy, and look at the map of every day.
-- **South of the equator.** What does `Coriolis.parameter` say for −20 degrees? On which side is the low pressure there?
+**Trust the best ones more.** Straight on and the wind are better than history. Count them twice, and history once. Does it help?
 
 <details>
-<summary>Some answers</summary>
+<summary>The answer</summary>
 
-- **Trust the best ones more:** 161 km, and it was 165. A small win.
-- **Look closer:** 167 km, and it was 183.
-- **South of the equator:** it's less than zero, so everything bends to the left, and the low pressure is on your right.
+161 km, and it was 165. A small win.
 
 </details>
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-climate#for-parents-and-teachers).
+**Look closer.** Use the last 6 hours for straight on, and not the last 12. Is newer better?
 
-## Where the numbers come from
+<details>
+<summary>The answer</summary>
+
+Yes: 167 km, and it was 183.
+
+</details>
+
+**Your own storm.** Take another hurricane, such as Irma, Dorian or Sandy, and look at the map of every day. Which idea is the best for your storm?
+
+<details>
+<summary>The answer</summary>
+
+On average, they are this many kilometers wrong:
+
+| Storm | Straight on | As in history | With the wind | The middle |
+|---|---|---|---|---|
+| Irma | 144 | 232 | 160 | **138** |
+| Dorian | 170 | 217 | 198 | **164** |
+| Sandy | **310** | 344 | 441 | 335 |
+
+Of our 15 storms, the middle is the best for 8. And it is never worse than all three. Sandy was hard for all of them: on her last day, she turned to the west, toward the coast of New Jersey.
+
+</details>
+
+**South of the equator.** What does `Coriolis.parameter` say for −20 degrees? On which side is the low pressure there?
+
+<details>
+<summary>The answer</summary>
+
+It's less than zero. So everything bends to the left, and with your back to the wind, the low pressure is on your right.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+## Where this comes from
 
 - **The roads of the storms:** HURDAT2, by the National Hurricane Center of the United States. See [the source](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/atlantic/hurdat2/SOURCE.md).
 - **The pressure:** ERA5, by the Copernicus Climate Change Service of the European Union. See [the source](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/atlantic/era5/SOURCE.md).

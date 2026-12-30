@@ -1,6 +1,6 @@
 # When is it high tide tomorrow?
 
-**A device in the harbor of Vlissingen wrote down the height of the sea, every ten minutes, for a month. Find the Moon in those numbers, and tell when it is high tide tomorrow.**
+**A device in the harbor of Vlissingen wrote down the height of the sea, every ten minutes, for a month. Can you find the Moon in those numbers, and tell when it is high tide tomorrow?**
 
 ![The Earth, seen from above the North Pole, with a bulge of water on the side of the Moon and one on the other side. One day later, the Moon has moved on, and the Earth has to turn 50 minutes more to catch up with it](moon_moves_on.svg)
 
@@ -15,8 +15,6 @@ You can look it up. But somebody had to calculate it first. How do they do that,
 
 It helps to do [Will this dike hold?](../../level-1/1_will_this_dike_hold/will_this_dike_hold.md) first. There, you find out how rare a high sea is. And you need to know what a cosine is.
 
-Guess first: today, it is high tide at 12:00. When is it high tide tomorrow, around noon? And in a week?
-
 ## The tide: two bulges of water
 
 The Moon pulls at the Earth, and at the water in the sea. It pulls the hardest at the side that is close to it. So there, the water gets a bulge. On the far side, the Moon pulls the least, and there is a second bulge.
@@ -26,6 +24,8 @@ The Earth turns around under these bulges once a day. So you meet two of them: t
 But the Moon doesn't wait. It goes around the Earth in about a month, the same way as the Earth turns. After one full turn, the Moon is a bit further, and the Earth needs about 50 minutes more to catch up. From Moon to Moon takes 24 hours and 50 minutes.
 
 Heights are in centimeters above NAP: that is about the average height of the sea. All times are winter time.
+
+**Guess first:** today, it is high tide at noon. What is the sea like in exactly a week, at noon: **high tide again**, **low tide** or **halfway**?
 
 ## Step 1: find the high tides
 
@@ -74,7 +74,7 @@ wrong.forEach(level -> print("Not a high tide", level));
 <details>
 <summary>What the chart should look like</summary>
 
-![A chart of the first three days of December 2023. The red line goes up and down six times, between about -200 and 220 centimeters](three_days.png)
+![A chart of the first three days of December 2023. The red line goes up and down six times, between about −200 and 220 centimeters](three_days.png)
 
 </details>
 
@@ -85,10 +85,10 @@ With 1 neighbor, you find **64** high tides. With 6 or with 18, you find **60**.
 
 | The wrong one | Height | What was it? |
 |---|---|---|
-| 20 December 14:00 | -127 cm | A small bump, close to low tide |
+| 20 December 14:00 | −127 cm | A small bump, close to low tide |
 | 21 December 21:30 | 347 cm | A small bump in a storm, just before the real top |
 | 22 December 3:50 | 2 cm | A small bump, close to low tide |
-| 31 December 11:00 | -196 cm | A small bump, close to low tide |
+| 31 December 11:00 | −196 cm | A small bump, close to low tide |
 
 The numbers are fine. The sea really has small bumps. It was our question that wasn't good enough: a high tide is higher than *everything* around it for some hours, not only for ten minutes.
 
@@ -123,7 +123,7 @@ return hoursBetween(highs.getFirst().time(), highs.getLast().time())
 
 **12.42 hours**, so 12 hours and 25 minutes. Two of them are 24 hours and 50 minutes: exactly from Moon to Moon. You found the Moon, and you never looked at the sky.
 
-So if it is high tide at 12:00 today, it is high tide at about **12:50** tomorrow. In a week, it is almost 6 hours later: at noon, it is low tide.
+So if it is high tide at 12:00 today, it is high tide at about **12:50** tomorrow. In a week, it is almost 6 hours later. So at noon, it is about **low tide**.
 
 | Forecast | Wrong on average | At most |
 |---|---|---|
@@ -333,7 +333,7 @@ surgeChart("The flood of 1953", FLOOD, day).show();
 |---|---|---|---|---|
 | Highest surge in 2023 | 21 December 20:10 | 304 cm | 128 cm | 176 cm |
 | Highest sea in 2023 | 21 December 21:50 | 348 cm | 178 cm | 170 cm |
-| Highest surge in 1953 | 31 January 23:40 | 203 cm | -118 cm | **321 cm** |
+| Highest surge in 1953 | 31 January 23:40 | 203 cm | −118 cm | **321 cm** |
 | Highest sea in 1953 | 1 February 3:40 | 453 cm | 205 cm | 248 cm |
 
 In 2023, it was neap tide. In 1953, it was spring tide, and the surge was much higher too. But at its worst moment, it was only two hours after *low* tide.
@@ -354,40 +354,59 @@ People who look after the coast add the two, all winter long. In storm Pia, all 
 
 Don't use your program for a walk on a sandbank or for a boat. Use the official tide table, and look at the weather.
 
-**Can you trust these numbers?** Ask that for every file that you get:
-
-- **Who checked them?** Rijkswaterstaat has checked the measured heights of 2023. It hasn't checked the hourly heights of 1953. We did a small check ourselves: 96 of those hours are also in another list, which has been checked. They are all the same.
-- **What is missing?** In 1953, there is only one height per hour. The official highest one is 455 centimeters, and your file says 453. Nobody made a mistake: the top came between two measurements.
-- **Which clock?** All times are winter time, also in summer.
-
-And about the answer:
-
-- **From real sources:** the heights, the tide of the experts, the phases of the Moon, and the number 12.4206.
+- **From real sources:** the heights, the tide of the experts, the phases of the Moon, and the number 12.4206. Rijkswaterstaat has checked the heights of 2023.
+- **Not checked:** the heights of 1953. We did a small check ourselves: 96 of those hours are also in another list, which has been checked. They are all the same.
 - **Our choice:** only two waves, and two weeks to learn from.
-- **Left out:**
-  - **The weather.** On the days to test, that's most of what is still wrong. The experts have the same problem.
-  - **The shape of the sea.** The picture with two bulges is a simple one. Really, there is land in the way. In the North Sea, the tide comes in as a long wave from the Atlantic Ocean. So it isn't high tide when the Moon is at its highest, and every harbor has its own time. Your program doesn't mind: it learns that time from the numbers.
+
+**Left out:**
+
+- **The weather.** On the days to test, that's most of what is still wrong. The experts have the same problem.
+- **What happened between two measurements.** In 1953, there is only one height per hour. The official highest one is 455 centimeters, and your file says 453. Nobody made a mistake: the top came between two hours.
+- **The shape of the sea.** The picture with two bulges is a simple one. In reality, there is land in the way. In the North Sea, the tide comes in as a long wave from the Atlantic Ocean. So it isn't high tide when the Moon is at its highest, and every harbor has its own time. Your program doesn't mind: it learns that time from the numbers.
+
+So for the time of high tide, you are about half an hour wrong. For the height, you are 40 centimeters wrong on average, and in a storm much more.
 
 ## Extra challenges
 
-- **Is it worth it?** How many minutes are you wrong in 2026 if you leave out the Sun? Guess first.
-- **A third wave.** The sea at Vlissingen isn't a perfect wave: it rises faster than it falls. Add a wave of `MOON / 2` hours. Does it help?
-- **One wave too many.** The Moon isn't always equally far away. That gives a small wave of 12.6583 hours. Add that one too. What happens, and why?
-- **One height per hour.** Take only the heights of 40 minutes after every hour, as in 1953. How much lower are the high tides of December 2023 then?
+**Is it worth it?** How many minutes are you wrong in 2026 if you leave out the Sun? What do you think?
 
 <details>
-<summary>Some answers</summary>
+<summary>The answer</summary>
 
-- **Is it worth it?** Without the Sun, you are 34 minutes wrong, and with it 26.
-- **A third wave:** a little. You are 23 centimeters wrong on the days to learn from, and 39 on the days to test.
-- **One wave too many:** it gets much worse: 70 and 86 centimeters. The two rhythms, 12.42 and 12.66 hours, are almost the same. In two weeks, your program can't tell them apart, so it counts the same water twice. Only after almost 28 days, they are one whole wave apart. So you need more data, not a better formula.
-- **One height per hour:** 3.1 centimeters lower on average, and 11 at most. So the 2 centimeters of 1953 are quite normal.
+Without the Sun, you are 34 minutes wrong, and with it 26.
 
 </details>
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-climate#for-parents-and-teachers).
+**A third wave.** The sea at Vlissingen isn't a perfect wave: it rises faster than it falls. Add a wave of `MOON / 2` hours. Does it help?
 
-## Where the numbers come from
+<details>
+<summary>The answer</summary>
+
+A little. You are 23 centimeters wrong on the days to learn from, and 39 on the days to test. It was 24 and 40.
+
+</details>
+
+**One wave too many.** The Moon isn't always equally far away. That gives a small wave of 12.6583 hours. Add that one too. What happens, and why?
+
+<details>
+<summary>The answer</summary>
+
+It gets much worse: 70 and 86 centimeters. The two rhythms, 12.42 and 12.66 hours, are almost the same. In two weeks, your program can't tell them apart, so it counts the same water twice. Only after almost 28 days, they are one whole wave apart. So you need more data, not a better formula.
+
+</details>
+
+**One height per hour.** Take only the heights of 40 minutes after every hour, as in 1953. How much lower are the high tides of December 2023 then?
+
+<details>
+<summary>The answer</summary>
+
+3.1 centimeters lower on average, and 11 at most. So the 2 centimeters of 1953 are quite normal.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+## Where this comes from
 
 - **The heights of the sea, and the tide of the experts:** Rijkswaterstaat, [web service](https://rijkswaterstaatdata.nl/waterdata/), the place Vlissingen. The data are in the public domain. [What we changed](https://github.com/jquanta/jquanta-climate/blob/master/exercises/src/main/resources/data/netherlands/rijkswaterstaat/SOURCE.md) is next to the files.
 - **The Moon, the 24 hours and 50 minutes, and spring tide:** NOAA, the American institute for the ocean: [the day of the Moon](https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html), and [spring and neap tides](https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html).

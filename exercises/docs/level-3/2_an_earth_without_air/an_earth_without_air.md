@@ -2,7 +2,11 @@
 
 **How cold would the Earth be without air? And can the whole Earth freeze, while the Sun shines as always?**
 
-![Two Earths next to the same Sun. One is blue, with 15 degrees. The other is white, with 23 degrees below zero](earth.svg)
+![Two Earths next to the same Sun. One is blue, with 15 degrees. The other is white. How cold is it?](earth.svg)
+
+The Earth has a thin layer of air around it. You breathe it, and planes fly in it. But it does something else too, and you don't notice that. Without it, you wouldn't be here.
+
+In this exercise, you build an Earth in your computer. First without air, and then with it. And then something strange happens: your Earth can end up in two ways.
 
 - **Level:** 3, from about 17 years old
 - **The Earth:** radiation, balance, and the greenhouse effect
@@ -10,8 +14,6 @@
 - **You get:** an empty file. You design the program yourself
 
 It helps to do [How warm should the Earth be?](https://jquanta.dev/physics/exercises/docs/level-1/17_how_warm_should_the_earth_be/how_warm_should_the_earth_be.html) first, in JQuanta Physics. It is much shorter, and it stops where this one begins to be a surprise.
-
-Guess first: what is the temperature of an Earth without air, on average?
 
 ## The physics: in and out
 
@@ -22,6 +24,8 @@ Everything that is warm radiates, and something warmer radiates *much* more. Tha
 If more comes in than goes out, the Earth gets warmer, and then it radiates more. That goes on until both are equal. So:
 
 **The temperature of a planet is the temperature at which it loses as much as it gets.**
+
+**Guess first:** now, the Earth is 15 °C on average. What would it be without air: **5 °C**, **−18 °C** or **−120 °C**?
 
 ## Step 1: the light of the Sun
 
@@ -138,7 +142,7 @@ There are **two** Earths, with the same Sun and the same air! If you start at 0 
 
 ## Step 6: freeze and melt
 
-1. Start with the Earth of today, and make the Sun weaker, in steps of 2%. When does the Earth freeze?
+1. Start with the Earth of today, and make the Sun weaker, in steps of 2%. When does the Earth freeze? What do you think: does it go slowly, or all at once?
 2. Start with the frozen Earth, and make the Sun stronger. When does the ice melt?
 3. Or leave the Sun as it is, and give the frozen Earth a thicker blanket. What happens?
 
@@ -168,32 +172,51 @@ And how did it melt? Volcanoes kept blowing carbon dioxide into the air. On a fr
 
 - **Measured:** the size, distance and temperature of the Sun, how much the planets reflect, and their temperatures.
 - **Our choice:** the blanket of 0.78 as one thin layer, the rule for ice, 60% for a white Earth, and 50 meters of water. Change them, and the tipping points move. But two Earths remain for many choices. Try it!
-- **Left out:** winds, oceans that move, clouds that change, and the difference between the poles and the equator.
+
+**Left out:**
+
+- Winds, oceans that move, and clouds that change.
+- The difference between the poles and the equator.
 
 So this program is good to understand *how* a climate can work. It can't tell you how warm it will be when you are old. Scientists use far bigger programs for that, but these also start with in and out.
 
 ## Extra challenges
 
-- **Many blankets:** put several perfect blankets on top of each other. How many does Venus need?
-- **The young Sun** was about 30% weaker than today, but there was already liquid water on Earth. How thick must the blanket have been? Is one enough?
-- **The Moon** has no air, and its day lasts four weeks. Simulate one spot on its equator. How hot and how cold does it get?
+**Many blankets.** Put several perfect blankets on top of each other. One lets half of the heat out, two let one third out, three let a quarter out, and so on. How many does Venus need?
 
 <details>
-<summary>Some answers</summary>
+<summary>The answer</summary>
 
-- More than 100. That's not what the air of Venus really looks like, but it shows how thick it is.
-- If the Earth reflected as much as today, one perfect blanket would be just enough: it gives 4 °C.
-- NASA measured from −178 to 117 °C at the equator of the Moon. It depends a lot on how deep the heat goes into the ground.
+**111.** That's not what the air of Venus really looks like, but it shows how thick it is.
 
 </details>
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-climate#for-parents-and-teachers).
+**The young Sun.** It was about 30% weaker than today. Still, there was already liquid water on Earth. Is one perfect blanket enough?
 
-## Where the numbers come from
+<details>
+<summary>The answer</summary>
+
+Just enough. If the Earth reflected as much as today, one perfect blanket gives 4 °C. Without any blanket, it would be −40 °C.
+
+</details>
+
+**The Moon.** It has no air, and a day and a night there take 29.5 days together. It reflects 11% of the light. Simulate one spot on its equator, with ground that holds as much heat as 50 kg of water. How hot and how cold does it get?
+
+<details>
+<summary>The answer</summary>
+
+From **−177** to **109 °C**. NASA measured −178 to 117 °C. We chose the 50 kg so that the nights fit. With less, the nights get colder. But the hottest moment stays the same: then, the ground loses just as much as it gets.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+## Where this comes from
 
 - **The Sun and the planets:** the fact sheets of NASA about the [Sun](https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html), [Venus](https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html), [Earth](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html) and [Mars](https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html).
 - **The blanket of 0.78:** [Idealized greenhouse model](https://en.wikipedia.org/wiki/Idealized_greenhouse_model) on Wikipedia.
 - **The Moon:** the [fact sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html) of NASA.
+- **The young Sun:** [Faint young Sun paradox](https://en.wikipedia.org/wiki/Faint_young_Sun_paradox) on Wikipedia.
 - **The frozen Earth:** [Snowball Earth](https://en.wikipedia.org/wiki/Snowball_Earth) on Wikipedia.
 
 **Next:** [The year without a summer](../3_the_year_without_a_summer/the_year_without_a_summer.md), about the same Earth, and a volcano that takes away a bit of the Sun.
